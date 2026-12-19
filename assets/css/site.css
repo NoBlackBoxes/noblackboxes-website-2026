@@ -99,6 +99,8 @@ mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit
 .sub a:last-child{border-bottom:0}
 /* the list shows when the mouse is over the tab, when the keyboard is inside it, or after a click (site.js adds "open") */
 .group:hover .sub,.group:focus-within .sub,.group.open .sub{display:block}
+/* the one tab we want noticed ("Ways to learn"): a thick yellow line under its name */
+.tabmark{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:9px}
 .bar .buy{padding:11px 18px;white-space:nowrap}
 /* the "Menu" button only exists on phones and small screens */
 .menubtn{display:none;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:none;border:1.5px solid var(--chalk);padding:9px 12px;cursor:pointer}
@@ -116,6 +118,8 @@ mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit
   /* here the tab name is only a small heading: its pages are always listed, no second tap */
   .menu.open .grouphead{padding:0;font-size:11px;color:#8f8d86;cursor:default;pointer-events:none}
   .menu.open .grouphead::after{display:none}
+  /* in the phone menu the tab names are small headings, so the yellow line is thinner and closer */
+  .menu.open .tabmark{text-decoration-thickness:2px;text-underline-offset:5px}
   .menu.open .sub{display:block;position:static;min-width:0;background:none;border:0;padding:4px 0 0}
   .menu.open .sub a{padding:9px 0;border:0}
 }
