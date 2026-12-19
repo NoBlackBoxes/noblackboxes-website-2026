@@ -27,7 +27,7 @@
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/london.css?v=8">
+<link rel="stylesheet" href="/assets/css/london.css?v=9">
 </head>
 <body>
 
@@ -114,22 +114,34 @@
 </section>
 
 <!-- ============ 4. WHAT THEY DID ============ -->
-<!-- first the film and three photographs of students building, then the story of the course.
-     To change a photograph, replace the file in image/london/ and keep the same name. -->
+<!-- the film, the story of the course and a carousel of photographs, in one block -->
 <section class="fsec sep dots" id="campus">
   <div class="fin">
     <span class="kicker">What they did</span>
     <h2>Hands on,<br><mark>from the first circuit.</mark></h2>
-    <!-- the film of the course: a wide picture with a play button. [The video link goes here once the film exists.] -->
-    <div class="film onseen rise"><img src="/image/london/film-build.webp" alt="Film: students building their robots at the London AI Campus" width="1600" height="900" loading="lazy"><span class="play" aria-hidden="true"></span></div>
-    <div class="photos onseen rise">
-      <img src="/image/london/build-1.webp" alt="Students building their robots at the London AI Campus" width="1000" height="750" loading="lazy">
-      <img src="/image/london/build-2.webp" alt="A student wiring the robot's circuit board" width="1000" height="750" loading="lazy">
-      <img src="/image/london/build-3.webp" alt="A teaching assistant helping two students" width="1000" height="750" loading="lazy">
-    </div>
-    <div class="story">
-      <p class="lead">The course has run twice at the London AI Campus, in 2025 and 2026, and a third group starts in 2027. 60 students aged 16 to 18 from Camden schools have each built a robot from loose parts, starting with electrons and finishing with AI.</p>
-      <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
+    <!-- one block in two columns. Left: the film. Right: the text, then the photographs, shown one at a time.
+         The photographs move on by themselves every few seconds; the arrows under them also move them (london.js).
+         To add a photograph, add one more <img> line inside "reel". To change one, replace its file in image/london/. -->
+    <div class="duo">
+      <!-- the film: a wide picture with a play button. [The video link goes here once the film exists.] -->
+      <div class="film onseen rise"><img src="/image/london/film-build.webp" alt="Film: students building their robots at the London AI Campus" width="1600" height="900" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+      <div class="side">
+        <div class="story">
+          <p class="lead">Three years. 90 students, selected from state schools across Camden. Each one builds a robot from loose parts, starting with electrons and finishing with AI.</p>
+          <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
+        </div>
+        <div class="shots">
+          <div class="reel" id="reel" tabindex="0" aria-label="Photographs of students building their robots">
+            <img src="/image/london/build-1.webp" alt="Students building their robots at the London AI Campus" width="1000" height="750">
+            <img src="/image/london/build-2.webp" alt="A student wiring the robot's circuit board" width="1000" height="750" loading="lazy">
+            <img src="/image/london/build-3.webp" alt="A teaching assistant helping two students" width="1000" height="750" loading="lazy">
+            <img src="/image/london/build-4.webp" alt="Students testing a robot" width="1000" height="750" loading="lazy">
+            <img src="/image/london/build-5.webp" alt="Students at work during a Build a Brain session" width="1000" height="750" loading="lazy">
+            <img src="/image/london/build-6.webp" alt="A finished robot on the table" width="1000" height="750" loading="lazy">
+          </div>
+          <div class="reelnav"><button type="button" id="reelprev" aria-label="Previous photograph">&larr;</button><span id="reelcount">1 / 6</span><button type="button" id="reelnext" aria-label="Next photograph">&rarr;</button></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -168,46 +180,9 @@
   </div>
 </section>
 
-<!-- ============ 6. IN THEIR WORDS, AND THE PRESS ============ -->
-<!-- four answers from the end-of-course survey, then the quote from the press with the links to the two articles (they open in a new tab).
-     To change an answer, change the text inside its <blockquote> and the year under it. -->
-<section class="fsec sep dots" id="words">
-  <div class="fin">
-    <span class="kicker">In their words</span>
-    <h2>&ldquo;Worst part was<br><mark>that it was too short.&rdquo;</mark></h2>
-    <div class="voices onseen rise">
-      <figure><blockquote>&ldquo;One of the best opportunities for young people in London. Passionate instructors, and it teaches hard to learn topics.&rdquo;</blockquote><figcaption>Student, 2025</figcaption></figure>
-      <figure><blockquote>&ldquo;I didn&rsquo;t know anything about coding or robotics before this course and always assumed that I wouldn&rsquo;t enjoy it or be good at it.&rdquo;</blockquote><figcaption>Student, 2025</figcaption></figure>
-      <figure><blockquote>&ldquo;Every session was exciting. I was never bored.&rdquo;</blockquote><figcaption>Student, 2026</figcaption></figure>
-      <figure><blockquote>&ldquo;What an amazing course, really sparked my interest in robotics.&rdquo;</blockquote><figcaption>Student, 2026</figcaption></figure>
-    </div>
-    <figure class="quote">
-      <blockquote>The No Black Boxes robotics course &ldquo;encouraged me to apply for Robotics at Sheffield University next year.&rdquo;</blockquote>
-      <figcaption>Amyrah, Camden School for Girls</figcaption>
-    </figure>
-
-    <!-- in the press: one newspaper cutting per article. The whole cutting is a link and opens the article in a new tab.
-         "paper" is the name of the newspaper, "when" the date, "headline" the title of the article.
-         To add an article, copy one <a class="cutting"> ... </a> block and change its address and those three texts. -->
-    <h3 class="path">In the press</h3>
-    <div class="press onseen rise">
-      <a class="cutting" href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">
-        <span class="mast"><span class="paper">Camden Council</span><span class="when">July 2026</span></span>
-        <span class="headline">First cohort of Camden students graduate from pioneering AI programme</span>
-        <span class="go">Read the article</span>
-      </a>
-      <a class="cutting" href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">
-        <span class="mast"><span class="paper">Ham &amp; High</span><span class="when">July 2026</span></span>
-        <span class="headline">Google joins scheme inspiring Camden pupils to use AI</span>
-        <span class="go">Read the article</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 7. WHAT THEY LEAVE WITH ============ -->
+<!-- ============ 6. WHAT THEY LEAVE WITH ============ -->
 <!-- three columns. The third one links to the student projects page. -->
-<section class="fsec sep" id="leave">
+<section class="fsec sep dots" id="leave">
   <div class="fin">
     <span class="kicker">What they get</span>
     <h2>What they leave with:<br><mark>more than a robot.</mark></h2>
@@ -229,10 +204,53 @@
   </div>
 </section>
 
-<!-- ============ 8. THANK YOU ============ -->
+<!-- ============ 7. IN THEIR WORDS ============ -->
+<!-- four answers from the end-of-course survey, then one quote from the press.
+     To change an answer, change the text inside its <blockquote> and the year under it. -->
+<section class="fsec sep" id="words">
+  <div class="fin">
+    <span class="kicker">In their words</span>
+    <h2>&ldquo;Worst part was<br><mark>that it was too short.&rdquo;</mark></h2>
+    <div class="voices onseen rise">
+      <figure><blockquote>&ldquo;One of the best opportunities for young people in London. Passionate instructors, and it teaches hard to learn topics.&rdquo;</blockquote><figcaption>Student, 2025</figcaption></figure>
+      <figure><blockquote>&ldquo;I didn&rsquo;t know anything about coding or robotics before this course and always assumed that I wouldn&rsquo;t enjoy it or be good at it.&rdquo;</blockquote><figcaption>Student, 2025</figcaption></figure>
+      <figure><blockquote>&ldquo;Every session was exciting. I was never bored.&rdquo;</blockquote><figcaption>Student, 2026</figcaption></figure>
+      <figure><blockquote>&ldquo;What an amazing course, really sparked my interest in robotics.&rdquo;</blockquote><figcaption>Student, 2026</figcaption></figure>
+    </div>
+    <figure class="quote">
+      <blockquote>The No Black Boxes robotics course &ldquo;encouraged me to apply for Robotics at Sheffield University next year.&rdquo;</blockquote>
+      <figcaption>Amyrah, Camden School for Girls</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 8. IN THE PRESS ============ -->
+<section class="fsec sep dots" id="press">
+  <div class="fin">
+    <span class="kicker">In the press</span>
+    <h2>What the papers <mark>wrote.</mark></h2>
+    <!-- in the press: one newspaper cutting per article. The whole cutting is a link and opens the article in a new tab.
+         "paper" is the name of the newspaper, "when" the date, "headline" the title of the article.
+         To add an article, copy one <a class="cutting"> ... </a> block and change its address and those three texts. -->
+    <div class="press onseen rise">
+      <a class="cutting" href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">
+        <span class="mast"><span class="paper">Camden Council</span><span class="when">July 2026</span></span>
+        <span class="headline">First cohort of Camden students graduate from pioneering AI programme</span>
+        <span class="go">Read the article</span>
+      </a>
+      <a class="cutting" href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">
+        <span class="mast"><span class="paper">Ham &amp; High</span><span class="when">July 2026</span></span>
+        <span class="headline">Google joins scheme inspiring Camden pupils to use AI</span>
+        <span class="go">Read the article</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. THANK YOU ============ -->
 <!-- one box per partner: its name, then what it gave.
      To add a partner, copy one <div> ... </div> block inside "thanks". -->
-<section class="fsec sep dots" id="thanks">
+<section class="fsec sep" id="thanks">
   <div class="fin">
     <span class="kicker">Thank you</span>
     <h2>Who made <mark>it happen.</mark></h2>
@@ -248,7 +266,7 @@
   </div>
 </section>
 
-<!-- ============ 9. WHO IS NEXT ============ -->
+<!-- ============ 10. WHO IS NEXT ============ -->
 <!-- first who the course is for today, then three panels, one for each kind of visitor.
      The yellow button opens an email with a few questions already written in it.
      When the interest form (JotForm) exists, replace the whole mailto:... address of that button with the form's address. -->
@@ -285,7 +303,7 @@
 {% include footer-new.html %}
 
 <!-- This page's own script: starts the movements when each part scrolls into view (anything marked class="onseen") -->
-<script src="/assets/js/london.js?v=4"></script>
+<script src="/assets/js/london.js?v=9"></script>
 
 </body>
 </html>

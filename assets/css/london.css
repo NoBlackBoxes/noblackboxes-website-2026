@@ -53,8 +53,23 @@
 .story{max-width:760px;margin-top:40px}
 /* the first section after the numbers starts a little higher, so the film comes into view sooner */
 #campus{padding-top:64px}
-#campus .film{margin-top:32px}
 .story p{max-width:none}
+/* "What they did" is one block in two columns: the film on the left, the text and the photographs on the right */
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:stretch;margin-top:36px}
+.duo .film{margin-top:0}
+.duo .film img{height:100%;aspect-ratio:auto}   /* the film fills the height of the block */
+.side{display:flex;flex-direction:column;gap:28px}
+.side .story{margin-top:0}
+.side .story .lead{font-size:20px;line-height:1.5}
+/* the photographs, one at a time, in a sideways scroller that moves on by itself (as on the home page) */
+.shots{position:relative}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--ink);aspect-ratio:16/10}
+.reel::-webkit-scrollbar{display:none}
+.reel img{flex:0 0 100%;min-width:0;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+/* the arrows and the counter under the photographs */
+.reelnav{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+.reelnav button{width:44px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;font-size:18px}
+.reelnav button:hover{background:var(--yellow)}
 /* a film: one wide picture with a round yellow play button in the middle */
 .film{position:relative;margin-top:44px;border:1px solid var(--ink);background:var(--night)}
 .film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -113,7 +128,7 @@
 .quote .press a{text-underline-offset:4px}
 
 /* in the press: two newspaper cuttings side by side, each one a link to an article */
-.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:28px;max-width:980px}
+.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:48px;max-width:980px}
 /* a cutting: cream paper, a soft shadow, slightly tilted as if laid on a desk */
 .cutting{display:flex;flex-direction:column;align-items:stretch;background:#fbf9f2;border:1px solid #cfccc2;padding:20px 26px 24px;text-decoration:none;color:var(--ink);box-shadow:0 12px 26px rgba(20,20,20,.13)}
 .press .cutting{transform:rotate(-1.3deg)}
@@ -203,6 +218,9 @@
   .boxes p{font-size:11px}
   .quote{margin-top:48px}
   .film{margin-top:32px}
+  /* the block becomes one column: film, text, photographs */
+  .duo{grid-template-columns:1fr;gap:28px;margin-top:28px}
+  .duo .film img{height:auto;aspect-ratio:16/9}
   .play{width:60px;height:60px;margin:-30px 0 0 -30px}
   .play::after{left:24px;top:18px;border-left-width:18px;border-top-width:12px;border-bottom-width:12px}
   /* the chart: the name and the numbers on one line, the bar under them */
