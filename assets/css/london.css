@@ -16,15 +16,23 @@
    ============================================================ */
 
 /* 1. "In partnership with" strip --------------------------- */
-/* black, like the "Trusted by" strip on the home page, but the logos stand still */
-.with{background:var(--night);color:var(--chalk);border-top:1px solid #2e2e2c;display:flex;align-items:center;gap:40px;padding:22px 36px 24px}
+/* black, the same as the "Trusted by" strip on the home page */
+.with{background:var(--night);color:var(--chalk);border-top:1px solid #2e2e2c;display:flex;align-items:center;gap:32px;padding:22px 0 24px 36px}
+/* "In partnership with" stays still on the left... */
 .with .tag{flex:none;color:#a3a19a}
-.withlogos{display:flex;flex-wrap:wrap;align-items:center;gap:18px 56px}
+/* ...and the partners slide past it in one line, fading in and out at the two edges */
+.logos{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+/* the track holds the five partners four times; sliding it left by a quarter of its width (one set) makes an endless loop */
+.track{display:flex;align-items:center;gap:72px;width:max-content;padding-right:72px;background:var(--night);animation:logos 30s linear infinite}
+.logos:hover .track{animation-play-state:paused}   /* the line stops while the pointer is on it */
+@keyframes logos{to{transform:translateX(-25%)}}
 /* the logos are turned white, as on the home page */
 .with img{height:28px;width:auto;filter:brightness(0) invert(1);opacity:.9}
 .with img.box{filter:grayscale(1) invert(1) contrast(1.15);mix-blend-mode:screen}
 /* a partner written as a name, until its logo is added */
 .with .name{font-family:var(--mono);font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+/* with reduced motion the line stands still and can be scrolled sideways */
+@media (prefers-reduced-motion:reduce){.logos{overflow-x:auto}}
 
 /* 2. The three numbers ------------------------------------- */
 /* three columns divided by thin lines, each with a small label, a big number and one sentence */
@@ -165,10 +173,12 @@
   .thanks{gap:28px}
 }
 @media (max-width:820px){
-  .with{flex-direction:column;align-items:flex-start;gap:14px;padding:18px 24px 20px}
-  .withlogos{gap:14px 32px}
-  .with img{height:22px}
-  .with .name{font-size:14px}
+  .with{gap:18px;padding:18px 0 18px 24px}
+  .with .tag{max-width:9em;line-height:1.5}
+  .logos{-webkit-mask-image:linear-gradient(to right,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+  .track{gap:48px;padding-right:48px}
+  .with img{height:24px}
+  .with .name{font-size:15px}
   .photos,.photos.two-up{grid-template-columns:1fr;gap:14px;margin-top:32px}
   /* the boxes go two to a row */
   .boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:32px}

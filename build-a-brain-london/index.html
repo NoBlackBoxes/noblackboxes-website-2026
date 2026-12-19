@@ -26,7 +26,8 @@
 <!-- Styles: this page shares its sections, titles and hero with the Foundation page (foundation.css)
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
-<link rel="stylesheet" href="/assets/css/london.css">
+<!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
+<link rel="stylesheet" href="/assets/css/london.css?v=4">
 </head>
 <body>
 
@@ -48,16 +49,38 @@
 </section>
 
 <!-- ============ 2. IN PARTNERSHIP WITH ============ -->
-<!-- a black strip with the partners. A partner with a logo file is an <img>; a partner without one is written as a name.
-     To swap a name for a logo, replace its <span class="name">...</span> with an <img> line like the others. -->
+<!-- a black strip, like "Trusted by" on the home page: "In partnership with" stays still and the partners slide past it in one line.
+     The five partners are listed four times so the line is always full and can loop without a gap.
+     A partner with a logo file is an <img>; a partner without one is written as a name (class "name").
+     To change a partner, change its line in each of the four sets. -->
 <section class="with" aria-label="In partnership with">
   <span class="tag">In partnership with</span>
-  <div class="withlogos">
-    <img class="box" src="/image/home/logo-laic.png" alt="London AI Campus">
-    <span class="name">Google</span>
-    <img src="/image/home/logo-camden.png" alt="Camden Learning">
-    <span class="name">Camden Council</span>
-    <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
+  <div class="logos">
+    <div class="track">
+      <img class="box" src="/image/home/logo-laic.png" alt="London AI Campus">
+      <span class="name">Google</span>
+      <img src="/image/home/logo-camden.png" alt="Camden Learning">
+      <span class="name">Camden Council</span>
+      <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
+      <!-- repeat 2 -->
+      <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
+      <span class="name" aria-hidden="true">Google</span>
+      <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
+      <span class="name" aria-hidden="true">Camden Council</span>
+      <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
+      <!-- repeat 3 -->
+      <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
+      <span class="name" aria-hidden="true">Google</span>
+      <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
+      <span class="name" aria-hidden="true">Camden Council</span>
+      <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
+      <!-- repeat 4 -->
+      <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
+      <span class="name" aria-hidden="true">Google</span>
+      <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
+      <span class="name" aria-hidden="true">Camden Council</span>
+      <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
+    </div>
   </div>
 </section>
 
@@ -244,7 +267,7 @@
 {% include footer-new.html %}
 
 <!-- This page's own script: starts the movements when each part scrolls into view (anything marked class="onseen") -->
-<script src="/assets/js/london.js"></script>
+<script src="/assets/js/london.js?v=4"></script>
 
 </body>
 </html>
