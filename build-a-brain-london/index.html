@@ -27,7 +27,7 @@
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/london.css?v=6">
+<link rel="stylesheet" href="/assets/css/london.css?v=7">
 </head>
 <body>
 
@@ -126,8 +126,7 @@
       <img src="/image/london/build-3.webp" alt="A teaching assistant helping two students" width="1000" height="750" loading="lazy">
     </div>
     <div class="story">
-      <p class="lead">The course has run twice at the London AI Campus, in 2025 and 2026. 60 students aged 16 to 18 from Camden schools each built a robot from loose parts, starting with electrons and finishing with AI.</p>
-      <p>19 of the 21 students who answered said the hands-on work helped them understand. For 6 in 10, it was their first course that mixed lectures with building.</p>
+      <p class="lead">The course has run twice at the London AI Campus, in 2025 and 2026, and a third group starts in 2027. 60 students aged 16 to 18 from Camden schools have each built a robot from loose parts, starting with electrons and finishing with AI.</p>
       <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
     </div>
     <figure class="quote">
@@ -155,10 +154,8 @@
       <div class="row"><b>Image processing</b><span class="gauge" style="--from:7%;--to:59%"><i></i></span><em>7% &rarr; 59%</em></div>
       <div class="row"><b>AI and machine learning</b><span class="gauge" style="--from:3%;--to:48%"><i></i></span><em>3% &rarr; 48%</em></div>
     </div>
-    <p class="source">Students who chose 4 or 5 on a scale from 1 (not familiar) to 5 (very familiar). 59 students answered at the start, 21 at the end.</p>
-    <p class="teachers">For teachers: asked which school subjects the course helps most, students answered <mark>physics and computer science.</mark></p>
 
-    <h3 class="path">The path they followed: eight of our boxes.</h3>
+    <h3 class="path">Curriculum: what they learned.</h3>
     <ol class="boxes onseen">
       <li><h4>Sensors</h4><p>Atoms · Electrons · Light</p></li>
       <li><h4>Motors</h4><p>Magnets</p></li>
@@ -173,7 +170,7 @@
   </div>
 </section>
 
-<!-- ============ 6. IN THEIR WORDS, AND WHAT THEY LEAVE WITH ============ -->
+<!-- ============ 6. IN THEIR WORDS, AND THE PRESS ============ -->
 <!-- four answers from the end-of-course survey, then the quote from the press with the links to the two articles (they open in a new tab).
      To change an answer, change the text inside its <blockquote> and the year under it. -->
 <section class="fsec sep dots" id="words">
@@ -188,13 +185,33 @@
     </div>
     <figure class="quote">
       <blockquote>The No Black Boxes robotics course &ldquo;encouraged me to apply for Robotics at Sheffield University next year.&rdquo;</blockquote>
-      <figcaption>Amyrah, Camden School for Girls
-        <span class="press">In the press: <a href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">Camden Council</a> · <a href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">Ham &amp; High</a></span>
-      </figcaption>
+      <figcaption>Amyrah, Camden School for Girls</figcaption>
     </figure>
 
-    <!-- what they leave with: three columns. The third one links to the student projects page. -->
-    <h3 class="path">What they leave with: more than a robot.</h3>
+    <!-- in the press: one box per article. The whole box is a link and opens the article in a new tab.
+         To add an article, copy one <a class="pressbox"> ... </a> block and change its address, the name of the paper and the title. -->
+    <h3 class="path">In the press</h3>
+    <div class="press onseen rise">
+      <a class="pressbox" href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">
+        <span class="tag">Camden Council · July 2026</span>
+        <b>First cohort of Camden students graduate from pioneering AI programme</b>
+        <span class="go">Read the article</span>
+      </a>
+      <a class="pressbox" href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">
+        <span class="tag">Ham &amp; High · July 2026</span>
+        <b>Google joins scheme inspiring Camden pupils to use AI</b>
+        <span class="go">Read the article</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. WHAT THEY LEAVE WITH ============ -->
+<!-- three columns. The third one links to the student projects page. -->
+<section class="fsec sep" id="leave">
+  <div class="fin">
+    <span class="kicker">What they get</span>
+    <h2>What they leave with:<br><mark>more than a robot.</mark></h2>
     <div class="three onseen rise">
       <div>
         <h3>A certificate</h3>
@@ -213,10 +230,10 @@
   </div>
 </section>
 
-<!-- ============ 7. THANK YOU ============ -->
+<!-- ============ 8. THANK YOU ============ -->
 <!-- one box per partner: its name, then what it gave. Under the boxes, the teaching assistants by name.
      To add a partner, copy one <div> ... </div> block inside "thanks". -->
-<section class="fsec sep" id="thanks">
+<section class="fsec sep dots" id="thanks">
   <div class="fin">
     <span class="kicker">Thank you</span>
     <h2>Who made <mark>it happen.</mark></h2>
@@ -233,7 +250,7 @@
   </div>
 </section>
 
-<!-- ============ 8. WHO IS NEXT ============ -->
+<!-- ============ 9. WHO IS NEXT ============ -->
 <!-- three panels, one for each kind of visitor. The yellow button goes to the newsletter form on the Live courses page.
      When a new group opens, change the first panel and point its button to the application form. -->
 <section class="fsec partner wall" id="join">
