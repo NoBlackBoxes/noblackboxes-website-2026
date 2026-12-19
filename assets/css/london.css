@@ -36,7 +36,7 @@
 
 /* 2. The three numbers ------------------------------------- */
 /* three columns divided by thin lines, each with a small label, a big number and one sentence */
-.proof{padding-top:44px;padding-bottom:32px}
+.proof{padding-top:44px;padding-bottom:44px}
 .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .results>div{padding:4px 40px 8px;border-left:1px solid var(--ink)}
 .results>div:first-child{padding-left:0;border-left:0}
@@ -129,6 +129,8 @@
 /* three panels in a row (the Foundation page has two) */
 #join .two{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 #join h3{margin-top:10px;color:var(--chalk)}
+/* a link inside the text of the black section, in yellow */
+.reach{color:var(--yellow);font-weight:600;text-underline-offset:4px}
 
 /* 8. Movement ---------------------------------------------- */
 /* london.js writes "anim" on the page when it starts, and "seen" on each part marked class="onseen" when it scrolls into view.
