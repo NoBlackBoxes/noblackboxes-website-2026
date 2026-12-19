@@ -8,12 +8,11 @@
    2. The three numbers
    3. The story and the photographs
    4. What they learned: the chart and the eight boxes
-   5. What they made: the project cards
-   6. In their words: the quotes
-   7. Thank you: one box per partner
-   8. Who is next: the three panels
-   9. Movement: the chart and the boxes
-   10. Phones and small screens
+   5. In their words: the quotes, and what they leave with
+   6. Thank you: one box per partner
+   7. Who is next: the three panels
+   8. Movement: the chart and the boxes
+   9. Phones and small screens
    ============================================================ */
 
 /* 1. "In partnership with" strip --------------------------- */
@@ -29,28 +28,31 @@
 
 /* 2. The three numbers ------------------------------------- */
 /* three columns divided by thin lines, each with a small label, a big number and one sentence */
-.proof{padding-top:72px;padding-bottom:56px}
+.proof{padding-top:44px;padding-bottom:32px}
 .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .results>div{padding:4px 40px 8px;border-left:1px solid var(--ink)}
 .results>div:first-child{padding-left:0;border-left:0}
 .results .tag{display:block}
 /* the big number, with the same yellow marker stroke as the titles */
-.results .big{display:table;margin:14px 0 0;padding-right:6px;font-family:var(--mono);font-weight:700;font-size:clamp(56px,6.4vw,92px);line-height:1;letter-spacing:-.05em;background:linear-gradient(transparent 68%,var(--yellow) 68%)}
-.results p{margin-top:16px;font-size:17px;line-height:1.5;max-width:28ch}
+.results .big{display:table;margin:10px 0 0;padding-right:6px;font-family:var(--mono);font-weight:700;font-size:clamp(40px,4.2vw,58px);line-height:1;letter-spacing:-.04em;background:linear-gradient(transparent 68%,var(--yellow) 68%)}
+.results p{margin-top:12px;font-size:16px;line-height:1.45;max-width:30ch}
 /* where the numbers come from, in small grey letters */
-.fsec .source{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);max-width:none;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--soft)}
+.fsec .source{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);max-width:none;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--soft)}
 
 /* 3. The story and the photographs ------------------------- */
 .fsec h2{max-width:none}   /* the titles on this page are two short lines */
 .sep{border-top:1px solid var(--ink)}
-.story{max-width:760px}
+.story{max-width:760px;margin-top:40px}
+/* the first section after the numbers starts a little higher, so the film comes into view sooner */
+#campus{padding-top:64px}
+#campus .film{margin-top:32px}
 .story p{max-width:none}
 /* a film: one wide picture with a round yellow play button in the middle */
 .film{position:relative;margin-top:44px;border:1px solid var(--ink);background:var(--night)}
 .film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink)}
 .play::after{content:"";position:absolute;left:34px;top:26px;border-left:24px solid var(--ink);border-top:16px solid transparent;border-bottom:16px solid transparent}
-.film+.photos,.film+.madegrid{margin-top:20px}
+.film+.photos{margin-top:20px}
 /* a row of photographs, all the same shape, with a thin black outline */
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
 .photos.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -73,9 +75,9 @@
 .chart em{font-style:normal;font-family:var(--mono);font-size:14px;text-align:right;white-space:nowrap}
 /* the bar: the white track is 100%. The yellow part reaches the end-of-course number,
    and the black part drawn over it reaches the start-of-course number. */
-.bar{position:relative;display:block;height:22px;background:#fff;border:1px solid var(--line)}
-.bar i{position:absolute;left:0;top:0;bottom:0;width:var(--to);background:var(--yellow);border-right:1.5px solid var(--ink)}
-.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--from);background:var(--ink)}
+.gauge{position:relative;display:block;height:22px;background:#fff;border:1px solid var(--line)}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:var(--to);background:var(--yellow);border-right:1.5px solid var(--ink)}
+.gauge::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--from);background:var(--ink)}
 /* under the chart the source line sits closer and has no line above it */
 .chart+.source{margin-top:16px;padding-top:0;border-top:0}
 /* the line for teachers, in the heading font */
@@ -89,17 +91,7 @@
 /* the topics met on the way to that box, in small grey letters */
 .boxes p{margin:10px 0 0;max-width:none;font-family:var(--mono);font-size:12px;line-height:1.6;color:#a3a19a}
 
-/* 5. What they made ---------------------------------------- */
-/* one white card per project: photograph, robot name, student, one sentence */
-.madegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
-.made{background:#fff;border:1px solid var(--ink);padding-bottom:22px}
-.made img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--ink)}
-.made h3,.made p{padding:0 20px}
-.made h3{margin-top:18px}
-.made p{font-size:16px;line-height:1.5;margin-top:8px}
-.made .by{margin-top:4px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-
-/* 6. In their words ---------------------------------------- */
+/* 5. In their words ---------------------------------------- */
 /* four short answers, two by two: a black line on top, the words, the year */
 .voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:48px}
 .voices figure{margin:0;border-top:2px solid var(--ink);padding-top:18px}
@@ -112,7 +104,11 @@
 .quote .press{display:block;margin-top:6px;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--soft)}
 .quote .press a{text-underline-offset:4px}
 
-/* 7. Thank you --------------------------------------------- */
+/* the three columns under the quotes */
+#words .three{margin-top:24px}
+#words .three .links{margin-top:14px}
+
+/* 6. Thank you --------------------------------------------- */
 /* one box per partner, three to a row: a black line on top, the name, what it gave */
 .thanks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:48px}
 .thanks>div{border-top:2px solid var(--ink);padding-top:18px}
@@ -121,19 +117,32 @@
 .fsec .tas{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
 .tas b{display:block;margin-bottom:6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 
-/* 8. Who is next ------------------------------------------- */
+/* 7. Who is next ------------------------------------------- */
 /* three panels in a row (the Foundation page has two) */
 #join .two{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 #join h3{margin-top:10px;color:var(--chalk)}
 
-/* 9. Movement ---------------------------------------------- */
-/* london.js writes "anim" on the page when it starts, and "seen" on the chart and on the boxes when they scroll into view.
-   Until then the yellow bars are as short as the black ones and the boxes are hidden; "seen" lets them move to their place. */
-.bar i{transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.anim .chart:not(.seen) .bar i{width:var(--from)}
+/* 8. Movement ---------------------------------------------- */
+/* london.js writes "anim" on the page when it starts, and "seen" on each part marked class="onseen" when it scrolls into view.
+   Until "seen" arrives the part waits in its starting position; "seen" lets it move to its place. */
+
+/* a) parts marked "rise": what is inside them fades in and rises a little, one piece after the other
+      (the three numbers, the film, the photographs, the quotes, the three columns, the thank-you boxes, the three panels) */
+.rise>*{transition:opacity .7s ease,transform .7s ease}
+.anim .rise:not(.seen)>*{opacity:0;transform:translateY(22px)}
+.rise>*:nth-child(2){transition-delay:.12s}
+.rise>*:nth-child(3){transition-delay:.24s}
+.rise>*:nth-child(4){transition-delay:.36s}
+.rise>*:nth-child(5){transition-delay:.48s}
+.rise>*:nth-child(6){transition-delay:.6s}
+
+/* b) the chart: the yellow bars start as short as the black ones, then grow */
+.gauge i{transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.anim .chart:not(.seen) .gauge i{width:var(--from)}
+
+/* c) the eight boxes arrive one after the other */
 .boxes li{transition:opacity .5s ease,transform .5s ease}
 .anim .boxes:not(.seen) li{opacity:0;transform:translateY(14px)}
-/* the boxes arrive one after the other */
 .boxes li:nth-child(2){transition-delay:.1s}
 .boxes li:nth-child(3){transition-delay:.2s}
 .boxes li:nth-child(4){transition-delay:.3s}
@@ -142,10 +151,15 @@
 .boxes li:nth-child(7){transition-delay:.6s}
 .boxes li:nth-child(8){transition-delay:.7s}
 
-/* 10. Phones and small screens ----------------------------- */
+/* d) the hero photograph drifts very slowly closer */
+.fheroart img{animation:drift 18s ease-out both}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.fheroart{overflow:hidden}
+
+/* 9. Phones and small screens ----------------------------- */
 @media (max-width:980px){
-  #join .two,.madegrid,.thanks,.voices,.results{grid-template-columns:1fr}
-  .results>div{padding:24px 0;border-left:0;border-top:1px solid var(--line)}
+  #join .two,.thanks,.voices,.results{grid-template-columns:1fr}
+  .results>div{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
   .results>div:first-child{padding-top:0;border-top:0}
   .results p{max-width:none}
   .thanks{gap:28px}
@@ -167,7 +181,7 @@
   .play::after{left:24px;top:18px;border-left-width:18px;border-top-width:12px;border-bottom-width:12px}
   /* the chart: the name and the numbers on one line, the bar under them */
   .chart .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
-  .chart .bar{grid-column:1/-1;grid-row:2}
+  .chart .gauge{grid-column:1/-1;grid-row:2}
   .fsec .teachers{font-size:17px}
   .fsec .path{margin-top:56px}
   .voices blockquote{font-size:17px}

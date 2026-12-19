@@ -24,7 +24,7 @@
 {% include head-new.html %}
 
 <!-- Styles: this page shares its sections, titles and hero with the Foundation page (foundation.css)
-     and adds its own few rules for the logo strip, the three numbers, the photographs, the chart, the eight boxes, the project cards, the quotes and the thank-you list (london.css) -->
+     and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <link rel="stylesheet" href="/assets/css/london.css">
 </head>
@@ -63,10 +63,11 @@
 
 <!-- ============ 3. THREE NUMBERS ============ -->
 <!-- three results from the students' own surveys, on paper: big black numbers with the yellow marker stroke.
-     To change one, change its big number (class "big"), the small label above it and the sentence under it. -->
+     To change one, change its big number (class "big"), the small label above it and the sentence under it.
+     The numbers count up from 0 when they come into view (london.js). -->
 <section class="fsec proof" id="numbers">
   <div class="fin">
-    <div class="results">
+    <div class="results onseen rise">
       <div>
         <span class="tag">Would recommend it</span>
         <p class="big">100%</p>
@@ -88,23 +89,23 @@
 </section>
 
 <!-- ============ 4. WHAT THEY DID ============ -->
-<!-- the story of the course, three photographs of students building, then one student's words.
+<!-- first the film and three photographs of students building, then the story of the course and one student's words.
      To change a photograph, replace the file in image/london/ and keep the same name. -->
 <section class="fsec sep dots" id="campus">
   <div class="fin">
     <span class="kicker">What they did</span>
     <h2>Hands on,<br><mark>from the first circuit.</mark></h2>
+    <!-- the film of the course: a wide picture with a play button. [The video link goes here once the film exists.] -->
+    <div class="film onseen rise"><img src="/image/london/film-build.webp" alt="Film: students building their robots at the London AI Campus" width="1600" height="900" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+    <div class="photos onseen rise">
+      <img src="/image/london/build-1.webp" alt="Students building their robots at the London AI Campus" width="1000" height="750" loading="lazy">
+      <img src="/image/london/build-2.webp" alt="A student wiring the robot's circuit board" width="1000" height="750" loading="lazy">
+      <img src="/image/london/build-3.webp" alt="A teaching assistant helping two students" width="1000" height="750" loading="lazy">
+    </div>
     <div class="story">
       <p class="lead">The course has run twice at the London AI Campus, in 2025 and 2026. 60 students aged 15 to 18 from Camden schools each built a robot from loose parts, starting with electrons and finishing with AI.</p>
       <p>19 of the 21 students who answered said the hands-on work helped them understand. For 6 in 10, it was their first course that mixed lectures with building.</p>
       <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
-    </div>
-    <!-- the film of the course: a wide picture with a play button. [The video link goes here once the film exists.] -->
-    <div class="film"><img src="/image/london/film-build.webp" alt="Film: students building their robots at the London AI Campus" width="1600" height="900" loading="lazy"><span class="play" aria-hidden="true"></span></div>
-    <div class="photos">
-      <img src="/image/london/build-1.webp" alt="Students building their robots at the London AI Campus" width="1000" height="750" loading="lazy">
-      <img src="/image/london/build-2.webp" alt="A student wiring the robot's circuit board" width="1000" height="750" loading="lazy">
-      <img src="/image/london/build-3.webp" alt="A teaching assistant helping two students" width="1000" height="750" loading="lazy">
     </div>
     <figure class="quote">
       <blockquote>&ldquo;Testing, fixing mistakes and finally succeeding is rewarding.&rdquo;</blockquote>
@@ -124,12 +125,12 @@
     <p class="lead">The share of students who said they were familiar with each topic, at the start of the course and at the end.</p>
     <div class="chart onseen">
       <p class="key"><span class="k1">At the start</span><span class="k2">At the end</span></p>
-      <div class="row"><b>Electronics, building circuits</b><span class="bar" style="--from:15%;--to:67%"><i></i></span><em>15% &rarr; 67%</em></div>
-      <div class="row"><b>Microcontrollers (Arduino)</b><span class="bar" style="--from:2%;--to:68%"><i></i></span><em>2% &rarr; 68%</em></div>
-      <div class="row"><b>Single-board computers (Raspberry Pi)</b><span class="bar" style="--from:3%;--to:68%"><i></i></span><em>3% &rarr; 68%</em></div>
-      <div class="row"><b>Robotics</b><span class="bar" style="--from:5%;--to:76%"><i></i></span><em>5% &rarr; 76%</em></div>
-      <div class="row"><b>Image processing</b><span class="bar" style="--from:7%;--to:59%"><i></i></span><em>7% &rarr; 59%</em></div>
-      <div class="row"><b>AI and machine learning</b><span class="bar" style="--from:3%;--to:48%"><i></i></span><em>3% &rarr; 48%</em></div>
+      <div class="row"><b>Electronics, building circuits</b><span class="gauge" style="--from:15%;--to:67%"><i></i></span><em>15% &rarr; 67%</em></div>
+      <div class="row"><b>Microcontrollers (Arduino)</b><span class="gauge" style="--from:2%;--to:68%"><i></i></span><em>2% &rarr; 68%</em></div>
+      <div class="row"><b>Single-board computers (Raspberry Pi)</b><span class="gauge" style="--from:3%;--to:68%"><i></i></span><em>3% &rarr; 68%</em></div>
+      <div class="row"><b>Robotics</b><span class="gauge" style="--from:5%;--to:76%"><i></i></span><em>5% &rarr; 76%</em></div>
+      <div class="row"><b>Image processing</b><span class="gauge" style="--from:7%;--to:59%"><i></i></span><em>7% &rarr; 59%</em></div>
+      <div class="row"><b>AI and machine learning</b><span class="gauge" style="--from:3%;--to:48%"><i></i></span><em>3% &rarr; 48%</em></div>
     </div>
     <p class="source">Students who chose 4 or 5 on a scale from 1 (not familiar) to 5 (very familiar). 59 students answered at the start, 21 at the end.</p>
     <p class="teachers">For teachers: asked which school subjects the course helps most, students answered <mark>physics and computer science.</mark></p>
@@ -149,47 +150,14 @@
   </div>
 </section>
 
-<!-- ============ 6. WHAT THEY MADE ============ -->
-<!-- the film of the presentation day, then one card per student project (each with its own short video or photograph).
-     To add a project, copy one <article class="made"> ... </article> block and change its photograph, name, student and sentence. -->
-<section class="fsec sep dots" id="made">
-  <div class="fin">
-    <span class="kicker">What they made</span>
-    <h2>On the last day,<br><mark>every student presented a project of their own.</mark></h2>
-    <!-- the film of the presentation day -->
-    <div class="film"><img src="/image/london/film-present.webp" alt="Film: the Build a Brain presentation day" width="1600" height="900" loading="lazy"><span class="play" aria-hidden="true"></span></div>
-    <div class="madegrid">
-      <article class="made">
-        <img src="/image/london/project-1.webp" alt="" width="1000" height="750" loading="lazy">
-        <h3>[Robot name]</h3>
-        <p class="by">[First name], [school]</p>
-        <p>[One sentence: what the robot does.]</p>
-      </article>
-      <article class="made">
-        <img src="/image/london/project-2.webp" alt="" width="1000" height="750" loading="lazy">
-        <h3>[Robot name]</h3>
-        <p class="by">[First name], [school]</p>
-        <p>[One sentence: what the robot does.]</p>
-      </article>
-      <article class="made">
-        <img src="/image/london/project-3.webp" alt="" width="1000" height="750" loading="lazy">
-        <h3>[Robot name]</h3>
-        <p class="by">[First name], [school]</p>
-        <p>[One sentence: what the robot does.]</p>
-      </article>
-    </div>
-    <p class="links"><a class="quiet" href="/projects/">See more student projects</a></p>
-  </div>
-</section>
-
-<!-- ============ 7. IN THEIR WORDS ============ -->
+<!-- ============ 6. IN THEIR WORDS, AND WHAT THEY LEAVE WITH ============ -->
 <!-- four answers from the end-of-course survey, then the quote from the press with the links to the two articles (they open in a new tab).
      To change an answer, change the text inside its <blockquote> and the year under it. -->
-<section class="fsec sep" id="words">
+<section class="fsec sep dots" id="words">
   <div class="fin">
     <span class="kicker">In their words</span>
     <h2>&ldquo;Worst part was<br><mark>that it was too short.&rdquo;</mark></h2>
-    <div class="voices">
+    <div class="voices onseen rise">
       <figure><blockquote>&ldquo;One of the best opportunities for young people in London. Passionate instructors, and it teaches hard to learn topics.&rdquo;</blockquote><figcaption>Student, 2025</figcaption></figure>
       <figure><blockquote>&ldquo;I didn&rsquo;t know anything about coding or robotics before this course and always assumed that I wouldn&rsquo;t enjoy it or be good at it.&rdquo;</blockquote><figcaption>Student, 2025</figcaption></figure>
       <figure><blockquote>&ldquo;Every session was exciting. I was never bored.&rdquo;</blockquote><figcaption>Student, 2026</figcaption></figure>
@@ -201,15 +169,10 @@
         <span class="press">In the press: <a href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">Camden Council</a> · <a href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">Ham &amp; High</a></span>
       </figcaption>
     </figure>
-  </div>
-</section>
 
-<!-- ============ 8. WHAT THEY LEAVE WITH ============ -->
-<section class="fsec sep dots" id="leave">
-  <div class="fin">
-    <span class="kicker">What they leave with</span>
-    <h2>More than <mark>a robot.</mark></h2>
-    <div class="three">
+    <!-- what they leave with: three columns. The third one links to the student projects page. -->
+    <h3 class="path">What they leave with: more than a robot.</h3>
+    <div class="three onseen rise">
       <div>
         <h3>A certificate</h3>
         <p>Every student who finishes a project of their own receives the No Black Boxes certificate.</p>
@@ -219,14 +182,15 @@
         <p>[To confirm: how the project can be used for the Extended Project Qualification.]</p>
       </div>
       <div>
-        <h3>A next step</h3>
-        <p>Every year the strongest projects go forward for our awards.</p>
+        <h3>A project that gets seen</h3>
+        <p>On the last day every student presents a project of their own. Every year the strongest go forward for our awards.</p>
+        <p class="links"><a class="quiet" href="/projects/">See student projects</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 9. THANK YOU ============ -->
+<!-- ============ 7. THANK YOU ============ -->
 <!-- one box per partner: its name, then what it gave. Under the boxes, the teaching assistants by name.
      To add a partner, copy one <div> ... </div> block inside "thanks". -->
 <section class="fsec sep" id="thanks">
@@ -234,7 +198,7 @@
     <span class="kicker">Thank you</span>
     <h2>Who made <mark>it happen.</mark></h2>
     <p class="lead">Build a Brain was part of AI Connect, the London AI Campus's programme with Google, Camden Council and Camden Learning.</p>
-    <div class="thanks">
+    <div class="thanks onseen rise">
       <div><h3>London AI Campus</h3><p>The room, every week, and the Chromebooks the students worked on.</p></div>
       <div><h3>Google</h3><p>[What Google gave.]</p></div>
       <div><h3>Camden Learning</h3><p>[What Camden Learning gave.]</p></div>
@@ -246,7 +210,7 @@
   </div>
 </section>
 
-<!-- ============ 10. WHO IS NEXT ============ -->
+<!-- ============ 8. WHO IS NEXT ============ -->
 <!-- three panels, one for each kind of visitor. The yellow button goes to the newsletter form on the Live courses page.
      When a new group opens, change the first panel and point its button to the application form. -->
 <section class="fsec partner wall" id="join">
@@ -254,7 +218,7 @@
     <span class="kicker">Join</span>
     <h2>Today, Camden.<br><mark>Who is next?</mark></h2>
     <p class="lead">Today the course is for students at Camden schools, and the 2027 group is already selected. We are working to open it to every London student.</p>
-    <div class="two">
+    <div class="two onseen rise">
       <div class="fund">
         <span class="tag">Students and parents</span>
         <h3>Be the first to hear</h3>
@@ -279,7 +243,7 @@
 
 {% include footer-new.html %}
 
-<!-- This page's own script: starts the chart and the boxes moving when they scroll into view -->
+<!-- This page's own script: starts the movements when each part scrolls into view (anything marked class="onseen") -->
 <script src="/assets/js/london.js"></script>
 
 </body>
