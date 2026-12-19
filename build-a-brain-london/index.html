@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/build-a-brain-london/">
 <meta property="og:title" content="Build a Brain in London — No Black Boxes">
-<meta property="og:description" content="London teenagers build robot brains. An in-person course for ages 16 to 18 that began in one borough, Camden, and is opening to the whole city.">
+<meta property="og:description" content="Teenagers in London build robot brains. An in-person course for ages 16 to 18 that began in Camden and is opening to the rest of London.">
 <meta property="og:image" content="https://www.noblackboxes.org/image/london/hero.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
@@ -27,7 +27,7 @@
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/london.css?v=9">
+<link rel="stylesheet" href="/assets/css/london.css?v=11">
 </head>
 <body>
 
@@ -37,7 +37,7 @@
   <div class="fheroin">
     <div class="fherotext">
       <span class="kicker">Build a Brain</span>
-      <h1>London teenagers build robot brains.<br><mark>From one borough to the whole city.</mark></h1>
+      <h1>Teenagers in London build robot brains.<br><mark>The next could be&nbsp;you.</mark></h1>
       <p>An in-person course for ages 16 to 18, at the London AI Campus.</p>
       <div class="cta">
         <!-- the yellow button jumps down to the last section of this page, where visitors can register their interest -->
@@ -114,40 +114,44 @@
 </section>
 
 <!-- ============ 4. WHAT THEY DID ============ -->
-<!-- the film, the story of the course and a carousel of photographs, in one block -->
+<!-- the title on the left and the story on the right, then a row of tall cards: photographs and short silent films, mixed.
+     The row moves on by one card every few seconds; the arrows under it also move it (london.js).
+     To add a photograph, add one <img> line inside "reel". To add a short film, add one <video> line like the others.
+     All the files are in image/london/. -->
 <section class="fsec sep dots" id="campus">
   <div class="fin">
-    <span class="kicker">What they did</span>
-    <h2>Hands on,<br><mark>from the first circuit.</mark></h2>
-    <!-- one block in two columns. Left: the film. Right: the text, then the photographs, shown one at a time.
-         The photographs move on by themselves every few seconds; the arrows under them also move them (london.js).
-         To add a photograph, add one more <img> line inside "reel". To change one, replace its file in image/london/. -->
-    <div class="duo">
-      <!-- the film: a wide picture with a play button. [The video link goes here once the film exists.] -->
-      <div class="film onseen rise"><img src="/image/london/film-build.webp" alt="Film: students building their robots at the London AI Campus" width="1600" height="900" loading="lazy"><span class="play" aria-hidden="true"></span></div>
-      <div class="side">
-        <div class="story">
-          <p class="lead">Three years. 90 students, selected from state schools across Camden. Each one builds a robot from loose parts, starting with electrons and finishing with AI.</p>
-          <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
-        </div>
-        <div class="shots">
-          <div class="reel" id="reel" tabindex="0" aria-label="Photographs of students building their robots">
-            <img src="/image/london/build-1.webp" alt="Students building their robots at the London AI Campus" width="1000" height="750">
-            <img src="/image/london/build-2.webp" alt="A student wiring the robot's circuit board" width="1000" height="750" loading="lazy">
-            <img src="/image/london/build-3.webp" alt="A teaching assistant helping two students" width="1000" height="750" loading="lazy">
-            <img src="/image/london/build-4.webp" alt="Students testing a robot" width="1000" height="750" loading="lazy">
-            <img src="/image/london/build-5.webp" alt="Students at work during a Build a Brain session" width="1000" height="750" loading="lazy">
-            <img src="/image/london/build-6.webp" alt="A finished robot on the table" width="1000" height="750" loading="lazy">
-          </div>
-          <div class="reelnav"><button type="button" id="reelprev" aria-label="Previous photograph">&larr;</button><span id="reelcount">1 / 6</span><button type="button" id="reelnext" aria-label="Next photograph">&rarr;</button></div>
-        </div>
+    <div class="intro">
+      <div>
+        <span class="kicker">What they did</span>
+        <h2>Hands on,<br><mark>from the first circuit.</mark></h2>
       </div>
+      <div class="story">
+        <p class="lead">Three years. 90 students, selected from state schools across Camden. Each one builds a robot from loose parts, starting with electrons and finishing with AI.</p>
+        <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
+      </div>
+    </div>
+    <div class="shots onseen rise">
+      <div class="reel" id="reel" tabindex="0" aria-label="Photographs and short films of students building their robots">
+        <video src="/image/london/clip-robot-moves.mp4" poster="/image/london/clip-robot-moves.webp" aria-label="A student watches the robot she built move for the first time" width="640" height="960" muted loop playsinline autoplay preload="auto"></video>
+        <img src="/image/london/photo-girl-torch.webp" alt="A student shines a torch on the light sensor she has just wired" width="800" height="1200">
+        <video src="/image/london/clip-coding.mp4" poster="/image/london/clip-coding.webp" aria-label="A student programs her robot from a laptop" width="640" height="960" muted loop playsinline autoplay preload="auto"></video>
+        <img src="/image/london/photo-two-laptops.webp" alt="Two students program their robots at the London AI Campus" width="800" height="1200">
+        <video src="/image/london/clip-light-sensor.mp4" poster="/image/london/clip-light-sensor.webp" aria-label="A torch on a light sensor makes the motor turn" width="640" height="960" muted loop playsinline autoplay preload="none"></video>
+        <img src="/image/london/photo-red-jumper.webp" alt="A student writes code beside her finished robot" width="800" height="1200" loading="lazy">
+        <img src="/image/london/photo-face-follow.webp" alt="A student tests a robot that follows a face" width="800" height="1200" loading="lazy">
+        <video src="/image/london/clip-floor-race.mp4" poster="/image/london/clip-floor-race.webp" aria-label="A student follows his robot across the floor" width="640" height="960" muted loop playsinline autoplay preload="none"></video>
+        <img src="/image/london/photo-floor-group.webp" alt="Students gather round a robot on the floor" width="800" height="1200" loading="lazy">
+        <img src="/image/london/photo-race-day.webp" alt="Families watch the robots race on presentation day" width="800" height="1200" loading="lazy">
+        <video src="/image/london/clip-motor.mp4" poster="/image/london/clip-motor.webp" aria-label="A student connects a motor to the robot body" width="640" height="960" muted loop playsinline autoplay preload="none"></video>
+      </div>
+      <div class="reelnav"><button type="button" id="reelprev" aria-label="Previous">&larr;</button><span id="reelcount">1 / 11</span><button type="button" id="reelnext" aria-label="Next">&rarr;</button></div>
     </div>
   </div>
 </section>
 
 <!-- ============ 5. WHAT THEY LEARNED ============ -->
 <!-- first the chart: one row per topic. The black part of a bar is the start of the course, the yellow part is what was gained by the end.
+     The bars are drawn to a scale that ends at 80%, so the longest one (76%) nearly fills the row and the others are in proportion.
      The two numbers of a row are written twice: once as style="--from:..;--to:.." (the bar) and once as text.
      Then the eight black boxes of the Build a Brain map. Both move when the section scrolls into view (london.js). -->
 <section class="fsec sep" id="boxes">
@@ -303,7 +307,7 @@
 {% include footer-new.html %}
 
 <!-- This page's own script: starts the movements when each part scrolls into view (anything marked class="onseen") -->
-<script src="/assets/js/london.js?v=9"></script>
+<script src="/assets/js/london.js?v=10"></script>
 
 </body>
 </html>

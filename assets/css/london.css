@@ -54,28 +54,21 @@
 /* the first section after the numbers starts a little higher, so the film comes into view sooner */
 #campus{padding-top:64px}
 .story p{max-width:none}
-/* "What they did" is one block in two columns: the film on the left, the text and the photographs on the right */
-.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:stretch;margin-top:36px}
-.duo .film{margin-top:0}
-.duo .film img{height:100%;aspect-ratio:auto}   /* the film fills the height of the block */
-.side{display:flex;flex-direction:column;gap:28px}
-.side .story{margin-top:0}
-.side .story .lead{font-size:20px;line-height:1.5}
-/* the photographs, one at a time, in a sideways scroller that moves on by itself (as on the home page) */
-.shots{position:relative}
-.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--ink);aspect-ratio:16/10}
+/* "What they did": the title on the left, the story on the right */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
+.intro .story{margin-top:0;max-width:none}
+.intro .story .lead{font-size:20px;line-height:1.5}
+/* then a row of tall cards (photographs and short films), four in view, in a sideways scroller that moves on by itself */
+.shots{margin-top:40px}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
-.reel img{flex:0 0 100%;min-width:0;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
-/* the arrows and the counter under the photographs */
-.reelnav{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+.reel>*{flex:0 0 calc((100% - 48px)/4);min-width:0;width:auto;height:auto;aspect-ratio:2/3;object-fit:cover;scroll-snap-align:start;display:block;border:1px solid var(--ink);background:var(--night)}
+/* the arrows and the counter under the row */
+.reelnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em}
 .reelnav button{width:44px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;font-size:18px}
 .reelnav button:hover{background:var(--yellow)}
-/* a film: one wide picture with a round yellow play button in the middle */
-.film{position:relative;margin-top:44px;border:1px solid var(--ink);background:var(--night)}
-.film img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink)}
-.play::after{content:"";position:absolute;left:34px;top:26px;border-left:24px solid var(--ink);border-top:16px solid transparent;border-bottom:16px solid transparent}
-.film+.photos{margin-top:20px}
+/* the row rises as one piece when it scrolls into view (not card by card) */
+.shots.rise>*{transition-delay:0s}
 /* a row of photographs, all the same shape, with a thin black outline */
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
 .photos.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -96,11 +89,13 @@
 .chart .row{display:grid;grid-template-columns:330px minmax(0,1fr) 110px;gap:20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .chart b{font-family:var(--mono);font-size:15px;letter-spacing:-.01em}
 .chart em{font-style:normal;font-family:var(--mono);font-size:14px;text-align:right;white-space:nowrap}
-/* the bar: the white track is 100%. The yellow part reaches the end-of-course number,
+/* the bar. There is no track behind it: only the bar itself is drawn.
+   Its length is the number multiplied by 1.25, which means the scale ends at 80%: the longest bar (76%) nearly fills the row
+   and the others are in proportion to it. The yellow part reaches the end-of-course number,
    and the black part drawn over it reaches the start-of-course number. */
-.gauge{position:relative;display:block;height:22px;background:#fff;border:1px solid var(--line)}
-.gauge i{position:absolute;left:0;top:0;bottom:0;width:var(--to);background:var(--yellow);border-right:1.5px solid var(--ink)}
-.gauge::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--from);background:var(--ink)}
+.gauge{position:relative;display:block;height:22px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--to)*1.25);background:var(--yellow);border:1px solid var(--ink)}
+.gauge::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--from)*1.25);background:var(--ink)}
 /* under the chart the source line sits closer and has no line above it */
 .chart+.source{margin-top:16px;padding-top:0;border-top:0}
 /* the line for teachers, in the heading font */
@@ -176,7 +171,7 @@
 
 /* b) the chart: the yellow bars start as short as the black ones, then grow */
 .gauge i{transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.anim .chart:not(.seen) .gauge i{width:var(--from)}
+.anim .chart:not(.seen) .gauge i{width:calc(var(--from)*1.25)}
 
 /* c) the eight boxes arrive one after the other */
 .boxes li{transition:opacity .5s ease,transform .5s ease}
@@ -217,12 +212,11 @@
   .boxes h4{font-size:17px}
   .boxes p{font-size:11px}
   .quote{margin-top:48px}
-  .film{margin-top:32px}
-  /* the block becomes one column: film, text, photographs */
-  .duo{grid-template-columns:1fr;gap:28px;margin-top:28px}
-  .duo .film img{height:auto;aspect-ratio:16/9}
-  .play{width:60px;height:60px;margin:-30px 0 0 -30px}
-  .play::after{left:24px;top:18px;border-left-width:18px;border-top-width:12px;border-bottom-width:12px}
+  /* the title above the story, and one and a half cards in view so it is clear there are more */
+  .intro{grid-template-columns:1fr;gap:20px}
+  .shots{margin-top:28px}
+  .reel{gap:12px}
+  .reel>*{flex-basis:68%}
   /* the chart: the name and the numbers on one line, the bar under them */
   .chart .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
   .chart .gauge{grid-column:1/-1;grid-row:2}
