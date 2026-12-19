@@ -27,7 +27,7 @@
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/london.css?v=12">
+<link rel="stylesheet" href="/assets/css/london.css?v=13">
 </head>
 <body>
 
@@ -55,7 +55,7 @@
 
 <!-- ============ 2. IN PARTNERSHIP WITH ============ -->
 <!-- a black strip, like "Trusted by" on the home page: "In partnership with" stays still and the partners slide past it in one line.
-     The five partners are listed four times so the line is always full and can loop without a gap.
+     The four partners are listed four times so the line is always full and can loop without a gap.
      A partner with a logo file is an <img>; a partner without one is written as a name (class "name").
      To change a partner, change its line in each of the four sets. -->
 <section class="with" aria-label="In partnership with">
@@ -65,25 +65,21 @@
       <img class="box" src="/image/home/logo-laic.png" alt="London AI Campus">
       <span class="name">Google</span>
       <img src="/image/home/logo-camden.png" alt="Camden Learning">
-      <span class="name">Camden Council</span>
       <img src="/image/home/logo-swc.png" alt="Sainsbury Wellcome Centre">
       <!-- repeat 2 -->
       <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
       <span class="name" aria-hidden="true">Google</span>
       <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
-      <span class="name" aria-hidden="true">Camden Council</span>
       <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
       <!-- repeat 3 -->
       <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
       <span class="name" aria-hidden="true">Google</span>
       <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
-      <span class="name" aria-hidden="true">Camden Council</span>
       <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
       <!-- repeat 4 -->
       <img class="box" src="/image/home/logo-laic.png" alt="" aria-hidden="true">
       <span class="name" aria-hidden="true">Google</span>
       <img src="/image/home/logo-camden.png" alt="" aria-hidden="true">
-      <span class="name" aria-hidden="true">Camden Council</span>
       <img src="/image/home/logo-swc.png" alt="" aria-hidden="true">
     </div>
   </div>
@@ -158,7 +154,7 @@
 <!-- first the chart: one row per topic. The black part of a bar is the start of the course, the yellow part is what was gained by the end.
      The bars are drawn to a scale that ends at 80%, so the longest one (76%) nearly fills the row and the others are in proportion.
      The two numbers of a row are written twice: once as style="--from:..;--to:.." (the bar) and once as text.
-     Then the eight black boxes of the Build a Brain map. Both move when the section scrolls into view (london.js). -->
+     Then the curriculum in one line. The chart moves when the section scrolls into view (london.js). -->
 <section class="fsec sep" id="boxes">
   <div class="fin">
     <span class="kicker">What they learned</span>
@@ -174,17 +170,9 @@
       <div class="row"><b>AI and machine learning</b><span class="gauge" style="--from:3%;--to:48%"><i></i></span><em>3% &rarr; 48%</em></div>
     </div>
 
+    <!-- the curriculum in one line: the eight boxes of the Build a Brain map, in order, then the link to the curriculum page -->
     <h3 class="path">Curriculum: what they learned.</h3>
-    <ol class="boxes onseen">
-      <li><h4>Sensors</h4><p>Atoms · Electrons · Light</p></li>
-      <li><h4>Motors</h4><p>Magnets</p></li>
-      <li><h4>Transistors</h4><p>Amplifiers · Circuits · Power</p></li>
-      <li><h4>Computers</h4><p>Data · Logic · Memory · FPGAs</p></li>
-      <li><h4>Robotics</h4><p>Control</p></li>
-      <li><h4>Systems</h4><p>Linux · Python</p></li>
-      <li><h4>Networks</h4><p>Websites · Servers · Security</p></li>
-      <li><h4>Intelligence</h4><p>Audio · Vision · Learning</p></li>
-    </ol>
+    <p class="route">Sensors <i>&rarr;</i> Motors <i>&rarr;</i> Transistors <i>&rarr;</i> Computers <i>&rarr;</i> Robotics <i>&rarr;</i> Systems <i>&rarr;</i> Networks <i>&rarr;</i> Intelligence</p>
     <p class="links"><a class="quiet" href="/curriculum/">See the whole curriculum: all 28 boxes</a></p>
   </div>
 </section>
@@ -202,7 +190,7 @@
       </div>
       <div>
         <h3>A project for an EPQ</h3>
-        <p>[To confirm: how the project can be used for the Extended Project Qualification.]</p>
+        <p>The project can become a student&rsquo;s Extended Project Qualification. We are happy to help shape a more specific project for it.</p>
       </div>
       <div>
         <h3>A project that gets seen</h3>
@@ -263,12 +251,20 @@
   <div class="fin">
     <span class="kicker">Thank you</span>
     <h2>Who made <mark>it happen.</mark></h2>
-    <p class="lead">Build a Brain was part of AI Connect, the London AI Campus's programme with Google, Camden Council and Camden Learning.</p>
+    <p class="lead">Build a Brain is part of AI Connect, the London AI Campus's programme with Google and Camden Learning.</p>
+    <!-- A PLACE FOR A PARTNER'S WORDS. It is switched off for now, so nothing of it shows on the page.
+         When a partner has given you a sentence: put their words, their name and their role in place of the two texts in capitals,
+         then delete the line that says SWITCHED OFF and the line that says END. -->
+    <!-- SWITCHED OFF
+    <figure class="quote partnerquote">
+      <blockquote>&ldquo;THE PARTNER'S WORDS GO HERE.&rdquo;</blockquote>
+      <figcaption>NAME, ROLE AND ORGANISATION</figcaption>
+    </figure>
+    END -->
     <div class="thanks onseen rise">
       <div><h3>London AI Campus</h3><p>The room, every week, and the Chromebooks the students worked on.</p></div>
-      <div><h3>Google</h3><p>[What Google gave.]</p></div>
-      <div><h3>Camden Learning</h3><p>[What Camden Learning gave.]</p></div>
-      <div><h3>Camden Council</h3><p>[What Camden Council gave.]</p></div>
+      <div><h3>Google</h3><p>Funding, including some of the Coral units that give the robots their AI, and support for Camden Learning.</p></div>
+      <div><h3>Camden Learning</h3><p>The people who helped us with the teaching and the organisation.</p></div>
       <div><h3>Sainsbury Wellcome Centre</h3><p>Six researchers who volunteered as teaching assistants.</p><p class="links"><a class="quiet" href="/our-team/">Meet the team</a></p></div>
       <div><h3>No Black Boxes</h3><p>The course, the lectures and the robot kits.</p></div>
     </div>

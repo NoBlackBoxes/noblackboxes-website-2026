@@ -3,7 +3,7 @@
 
    1. When a part of the page marked class="onseen" scrolls into view,
       the script writes the word "seen" on it. The movement itself
-      (rising, bars growing, boxes arriving) is written in london.css, section 8.
+      (rising, bars growing) is written in london.css, section 8.
    2. The three big numbers count up from 0.
    3. The row of photographs and short films in "What they did" moves on by itself.
    ============================================================ */

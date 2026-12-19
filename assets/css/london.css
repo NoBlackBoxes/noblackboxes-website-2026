@@ -7,7 +7,7 @@
    1. "In partnership with" strip
    2. The three numbers
    3. The story and the photographs
-   4. What they learned: the chart and the eight boxes
+   4. What they learned: the chart and the curriculum line
    5. In their words: the quotes and the press cuttings
    6. Thank you: one box per partner
    7. Who is next: the three panels
@@ -105,13 +105,9 @@
 /* the line for teachers, in the heading font */
 .fsec .teachers{margin-top:36px;max-width:820px;font-family:var(--mono);font-size:19px;line-height:1.5;letter-spacing:-.02em}
 .fsec .path{margin-top:72px}
-/* eight black boxes, four to a row, numbered 1 to 8 in yellow */
-.boxes{list-style:none;margin:24px 0 0;padding:0;counter-reset:box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.boxes li{counter-increment:box;background:var(--night);color:var(--chalk);padding:18px 20px 22px;min-height:150px}
-.boxes li::before{content:counter(box);font-family:var(--mono);font-weight:700;font-size:13px;color:var(--yellow)}
-.boxes h4{margin:10px 0 0;font-family:var(--mono);font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.2}
-/* the topics met on the way to that box, in small grey letters */
-.boxes p{margin:10px 0 0;max-width:none;font-family:var(--mono);font-size:12px;line-height:1.6;color:#a3a19a}
+/* the curriculum in one line: the eight boxes in the heading font, with yellow arrows between them */
+.fsec .route{margin-top:16px;max-width:none;font-family:var(--mono);font-weight:700;font-size:19px;line-height:1.9;letter-spacing:-.02em}
+.route i{font-style:normal;font-weight:400;color:var(--soft);margin:0 6px}
 
 /* 5. In their words ---------------------------------------- */
 /* four short answers, two by two: a black line on top, the words, the year */
@@ -149,6 +145,8 @@
 .thanks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:48px}
 .thanks>div{border-top:2px solid var(--ink);padding-top:18px}
 .thanks p{margin-top:8px;font-size:17px;line-height:1.5}
+/* a partner's words, above the thank-you boxes (see the note in the page) */
+.partnerquote{margin:40px 0 0}
 /* the link under a thank-you box */
 .thanks .links{margin-top:12px}
 
@@ -177,18 +175,7 @@
 .gauge i{transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 .anim .chart:not(.seen) .gauge i{width:calc(var(--from)*1.25)}
 
-/* c) the eight boxes arrive one after the other */
-.boxes li{transition:opacity .5s ease,transform .5s ease}
-.anim .boxes:not(.seen) li{opacity:0;transform:translateY(14px)}
-.boxes li:nth-child(2){transition-delay:.1s}
-.boxes li:nth-child(3){transition-delay:.2s}
-.boxes li:nth-child(4){transition-delay:.3s}
-.boxes li:nth-child(5){transition-delay:.4s}
-.boxes li:nth-child(6){transition-delay:.5s}
-.boxes li:nth-child(7){transition-delay:.6s}
-.boxes li:nth-child(8){transition-delay:.7s}
-
-/* d) the hero photograph drifts very slowly closer */
+/* c) the hero photograph drifts very slowly closer */
 .fheroart img{animation:drift 18s ease-out both}
 @keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
 .fheroart{overflow:hidden}
@@ -212,11 +199,7 @@
   .with img{height:24px}
   .with .name{font-size:15px}
   .photos,.photos.two-up{grid-template-columns:1fr;gap:14px;margin-top:32px}
-  /* the boxes go two to a row */
-  .boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:32px}
-  .boxes li{padding:14px 14px 18px;min-height:130px}
-  .boxes h4{font-size:17px}
-  .boxes p{font-size:11px}
+  .fsec .route{font-size:16px}
   .quote{margin-top:48px}
   /* the title above the story, and one and a half cards in view so it is clear there are more */
   .intro{grid-template-columns:1fr;gap:20px}
