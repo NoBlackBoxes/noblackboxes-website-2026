@@ -15,6 +15,10 @@
    9. Phones and small screens
    ============================================================ */
 
+/* the words "My school is in" before the two buttons of the hero */
+.fhero .cta{gap:10px 14px}
+.fhero .cta .tag{color:var(--chalk);margin-right:4px}
+
 /* 1. "In partnership with" strip --------------------------- */
 /* black, the same as the "Trusted by" strip on the home page */
 .with{background:var(--night);color:var(--chalk);border-top:1px solid #2e2e2c;display:flex;align-items:center;gap:32px;padding:22px 0 24px 36px}
@@ -199,6 +203,8 @@
   .thanks{gap:28px}
 }
 @media (max-width:820px){
+  /* in the hero the words "My school is in" get their own line, so the two buttons sit side by side */
+  .fhero .cta .tag{flex-basis:100%}
   .with{gap:18px;padding:18px 0 18px 24px}
   .with .tag{max-width:9em;line-height:1.5}
   .logos{-webkit-mask-image:linear-gradient(to right,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
