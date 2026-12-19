@@ -27,7 +27,7 @@
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/london.css?v=7">
+<link rel="stylesheet" href="/assets/css/london.css?v=8">
 </head>
 <body>
 
@@ -40,8 +40,10 @@
       <h1>London teenagers build robot brains.<br><mark>From one borough to the whole city.</mark></h1>
       <p>An in-person course for ages 16 to 18, at the London AI Campus.</p>
       <div class="cta">
-        <!-- this button opens the AI Connect page on the Camden Learning website, in a new tab -->
-        <a class="buy" href="https://camdenlearning.org.uk/wider-offer/ai-campus/ai-connect-mentoring-programme/" target="_blank" rel="noopener">About AI Connect</a>
+        <!-- the yellow button jumps down to the last section of this page, where visitors can register their interest -->
+        <a class="buy" href="#join">Register your interest</a>
+        <!-- the outline button opens the AI Connect page on the Camden Learning website, in a new tab -->
+        <a class="ghost" href="https://camdenlearning.org.uk/wider-offer/ai-campus/ai-connect-mentoring-programme/" target="_blank" rel="noopener">About AI Connect</a>
       </div>
     </div>
     <!-- the photograph fills the right of the hero and fades into the black on its left, as on the Foundation page -->
@@ -184,18 +186,19 @@
       <figcaption>Amyrah, Camden School for Girls</figcaption>
     </figure>
 
-    <!-- in the press: one box per article. The whole box is a link and opens the article in a new tab.
-         To add an article, copy one <a class="pressbox"> ... </a> block and change its address, the name of the paper and the title. -->
+    <!-- in the press: one newspaper cutting per article. The whole cutting is a link and opens the article in a new tab.
+         "paper" is the name of the newspaper, "when" the date, "headline" the title of the article.
+         To add an article, copy one <a class="cutting"> ... </a> block and change its address and those three texts. -->
     <h3 class="path">In the press</h3>
     <div class="press onseen rise">
-      <a class="pressbox" href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">
-        <span class="tag">Camden Council · July 2026</span>
-        <b>First cohort of Camden students graduate from pioneering AI programme</b>
+      <a class="cutting" href="https://news.camden.gov.uk/first-cohort-of-camden-students-graduate-from-pioneering-ai-programme/" target="_blank" rel="noopener">
+        <span class="mast"><span class="paper">Camden Council</span><span class="when">July 2026</span></span>
+        <span class="headline">First cohort of Camden students graduate from pioneering AI programme</span>
         <span class="go">Read the article</span>
       </a>
-      <a class="pressbox" href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">
-        <span class="tag">Ham &amp; High · July 2026</span>
-        <b>Google joins scheme inspiring Camden pupils to use AI</b>
+      <a class="cutting" href="https://www.hamhigh.co.uk/news/26408763.google-joins-scheme-inspiring-camden-pupils-use-ai/" target="_blank" rel="noopener">
+        <span class="mast"><span class="paper">Ham &amp; High</span><span class="when">July 2026</span></span>
+        <span class="headline">Google joins scheme inspiring Camden pupils to use AI</span>
         <span class="go">Read the article</span>
       </a>
     </div>
@@ -227,7 +230,7 @@
 </section>
 
 <!-- ============ 8. THANK YOU ============ -->
-<!-- one box per partner: its name, then what it gave. Under the boxes, the teaching assistants by name.
+<!-- one box per partner: its name, then what it gave.
      To add a partner, copy one <div> ... </div> block inside "thanks". -->
 <section class="fsec sep dots" id="thanks">
   <div class="fin">
@@ -239,28 +242,28 @@
       <div><h3>Google</h3><p>[What Google gave.]</p></div>
       <div><h3>Camden Learning</h3><p>[What Camden Learning gave.]</p></div>
       <div><h3>Camden Council</h3><p>[What Camden Council gave.]</p></div>
-      <div><h3>Sainsbury Wellcome Centre</h3><p>Six researchers who volunteered as teaching assistants.</p></div>
+      <div><h3>Sainsbury Wellcome Centre</h3><p>Six researchers who volunteered as teaching assistants.</p><p class="links"><a class="quiet" href="/our-team/">Meet the team</a></p></div>
       <div><h3>No Black Boxes</h3><p>The course, the lectures and the robot kits.</p></div>
     </div>
-    <p class="tas"><b>Teaching assistants, 2026</b> Viktor Plattner, Nicholas Guilbeault, Quentin Pajot-Moric, Linus Meinenburg, Barnopriyo Dutta and Mehul Rastogi.</p>
   </div>
 </section>
 
 <!-- ============ 9. WHO IS NEXT ============ -->
-<!-- three panels, one for each kind of visitor. The yellow button goes to the newsletter form on the Live courses page.
-     When a new group opens, change the first panel and point its button to the application form. -->
+<!-- first who the course is for today, then three panels, one for each kind of visitor.
+     The yellow button opens an email with a few questions already written in it.
+     When the interest form (JotForm) exists, replace the whole mailto:... address of that button with the form's address. -->
 <section class="fsec partner wall" id="join">
   <div class="fin">
     <span class="kicker">Join</span>
-    <h2>Today, Camden.<br><mark>Who is next?</mark></h2>
+    <h2>Today, Camden.<br><mark>Next, the rest of London.</mark></h2>
     <!-- the words "reopen in September 2027" open the AI Connect page for students on the Camden Learning website, in a new tab -->
-    <p class="lead">Today the course is for students at Camden schools, through AI Connect. The 2027 group is already selected, and applications <a class="reach" href="https://camdenlearning.org.uk/wider-offer/ai-campus/ai-connect-4/" target="_blank" rel="noopener">reopen in September 2027</a>. We are working to open the course to every London student.</p>
+    <p class="lead">This course is for students aged 16 to 18 at Camden schools, through AI Connect. Applications for Camden <a class="reach" href="https://camdenlearning.org.uk/wider-offer/ai-campus/ai-connect-4/" target="_blank" rel="noopener">reopen in September 2027</a>.</p>
     <div class="two onseen rise">
       <div class="fund">
-        <span class="tag">Students and parents</span>
-        <h3>Be the first to hear</h3>
-        <p>Join the newsletter and we will tell you when applications open for London students aged 16 to 18.</p>
-        <a class="buy" href="/online-courses/#newsletter">Join the newsletter</a>
+        <span class="tag">Not in Camden?</span>
+        <h3>Courses for any student in London</h3>
+        <p>We are working to open courses for any student in London. They are not open yet. Tell us you are interested and we will write to you as soon as they are.</p>
+        <a class="buy" href="mailto:info@noblackboxes.org?subject=Build%20a%20Brain%20in%20London%3A%20I%20am%20interested&amp;body=Name%3A%0AMy%20London%20borough%3A%0AI%20am%20a%20(student%20%2F%20parent%20%2F%20teacher%20%2F%20other)%3A%0A">Register your interest</a>
       </div>
       <div class="fund">
         <span class="tag">Councils, boroughs and cities</span>
@@ -272,7 +275,8 @@
         <span class="tag">Schools</span>
         <h3>Run it in your school</h3>
         <p>Your teachers can run the course, with our recorded lectures and our training.</p>
-        <a class="ghost" href="/for-schools/">See how</a>
+        <!-- until the For schools page exists this button opens an email; then change it to href="/for-schools/" and the words to "See how" -->
+        <a class="ghost" href="mailto:info@noblackboxes.org?subject=Build%20a%20Brain%20at%20our%20school">Write to us</a>
       </div>
     </div>
   </div>
