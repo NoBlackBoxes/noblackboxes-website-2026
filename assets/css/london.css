@@ -154,6 +154,8 @@
 /* three panels in a row (the Foundation page has two) */
 #join .two{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 #join h3{margin-top:10px;color:var(--chalk)}
+/* the line for councils, cities and funders under the three panels */
+.fsec .alsoline{margin-top:36px;padding-top:20px;border-top:1px solid #3a3a37;max-width:none;font-size:17px;color:#c9c7c0}
 /* a link inside the text of the black section, in yellow */
 .reach{color:var(--yellow);font-weight:600;text-underline-offset:4px}
 
