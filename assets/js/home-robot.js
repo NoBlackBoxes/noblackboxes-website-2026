@@ -76,7 +76,7 @@ for (const sys in SYSTEMS) {
 let W = 1, H = 1, explode = 0, target = 0, yaw = -2.5, yawTarget = -2.5, scrollYaw = 0, hover = null, picked = null, dragging = false, moved = 0, lastX = 0;
 const panel = document.getElementById('panel');
 // The description window opens by itself once the robot is apart, and steps through the systems one by one.
-// On a laptop the scroll position chooses the system. On a phone a timer does, so the section can be much shorter.
+// A timer chooses the system, so the section can be short and nobody has to scroll far.
 // Pointing at or clicking a part shows that part instead.
 const ORDER = ['brain2','eyes','brain','reflexes','nervous','spine','ears','muscles','voice'];   // top to bottom, as the labels read
 let tour = null, inPanel = null;
@@ -87,28 +87,21 @@ function fillPanel(sys) {
   if (sys) { pname.textContent = SYSTEMS[sys].name; pwhat.textContent = SYSTEMS[sys].what; ptext.textContent = SYSTEMS[sys].text; }
 }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, TURN = 0.5;
-const phone = matchMedia('(max-width:820px)');   // the same width at which home.css switches to the phone layout
 let timerStep = 0, pickedAt = 0;
 function onScroll() {
   const st = document.getElementById('stage'), r = st.getBoundingClientRect();
-  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));   // 0 at the start of the section, 1 at its end
-  if (phone.matches) {
-    // phone: the whole scroll takes the robot apart; the timer below names the parts
-    const t = Math.min(1, Math.max(0, (p - 0.04) / 0.76));
-    target = t * t * (3 - 2 * t);
-  } else {
-    // laptop: the first part of the scroll takes the robot apart, the rest steps through the systems
-    const t = Math.min(1, Math.max(0, (p - 0.03) / 0.45));
-    target = t * t * (3 - 2 * t);
-    tour = p < 0.36 ? null : ORDER[Math.min(ORDER.length - 1, Math.floor((p - 0.36) / 0.62 * ORDER.length))];
-  }
+  // The robot starts to come apart as soon as half of it is on screen, before the section stops moving,
+  // and it is fully apart after a short scroll. FROM and TO say where that starts and ends:
+  const FROM = innerHeight * 0.5;                    // the top of the section is half way up the screen
+  const TO = -(r.height - innerHeight) * 0.6;        // 0.6 = six tenths of the way through the pinned part: make it smaller to finish sooner
+  const t = Math.min(1, Math.max(0, (FROM - r.top) / (FROM - TO)));
+  target = t * t * (3 - 2 * t);                      // starts gently and ends gently
   scrollYaw = reduce ? 0 : (1 - target) * TURN;   // the robot turns a little as it comes apart, to show it can be moved; it ends in the labelled view
 }
 addEventListener('scroll', onScroll, {passive:true});
-// phone only: once the robot is apart, move to the next system every 2.6 seconds.
+// Once the robot is apart, the description window moves to the next system every 2.6 seconds, on laptops and phones alike.
 // It waits while a part is picked, and lets go of a picked part after 8 seconds.
 setInterval(() => {
-  if (!phone.matches) return;
   if (explode < 0.6) { timerStep = 0; tour = ORDER[0]; return; }
   if (picked && performance.now() - pickedAt > 8000) picked = null;
   if (picked || reduce) return;
