@@ -24,19 +24,26 @@
 .facts li{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk);border:1px solid #55544f;padding:7px 12px}
 
 /* 2. What you learn, and what you can do at the end --------- */
-.build .split{align-items:start}
+/* the list on the left and the robot on the right, level with each other */
+.build{padding-top:72px;padding-bottom:80px}
+.build .split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center}
 .links{margin-top:22px!important}
-/* the photograph of the finished robot: white background, thin outline */
-.robotphoto{width:100%;height:auto;background:#fff;border:1px solid var(--ink)}
-/* the small line under the Order button */
+/* the small line under the buttons of the last section */
 .smallprint{margin-top:22px!important;font-size:15px!important;color:#b5b3ac;max-width:560px}
-/* the white box with the four lines */
-.cando{background:#fff;border:1px solid var(--ink);border-top:3px solid var(--ink);padding:28px 32px 30px}
-.cando h3{font-size:22px}
-.cando ul{list-style:none;margin:18px 0 0;padding:0}
-/* each line starts with a small yellow square */
-.cando li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--line);font-size:17px;line-height:1.45}
-.cando li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;background:var(--yellow);border:1.5px solid var(--ink)}
+/* the robot: no frame, and its white background melts into the page */
+.robotphoto{width:100%;height:auto;mix-blend-mode:multiply}
+.split img.robotphoto{aspect-ratio:auto;object-fit:contain}
+/* the four points: a thin black line between them, and a yellow square with the number in front of each */
+.cando ul{list-style:none;margin:30px 0 0;padding:0;counter-reset:point}
+.cando li{counter-increment:point;position:relative;padding:18px 0 18px 64px;border-top:1px solid var(--ink);font-size:18px;line-height:1.45}
+.cando li:last-child{border-bottom:1px solid var(--ink)}
+.cando li::before{content:counter(point);position:absolute;left:0;top:14px;width:40px;height:40px;background:var(--yellow);font-family:var(--mono);font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
+/* on small screens the robot goes under the list */
+@media (max-width:980px){
+  .build .split{grid-template-columns:1fr;gap:28px}
+  .build{padding-top:56px;padding-bottom:60px}
+  .cando li{font-size:16px;padding-left:56px}
+}
 
 /* 2. How we teach: four rows, "Usually" on the left and "With us" on the right */
 .versus{margin-top:40px;border-top:2px solid var(--ink)}
