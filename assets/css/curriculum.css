@@ -62,8 +62,19 @@
 /* 3. All 28 topics: the table of boxes ---------------------- */
 #all{border-top:1px solid var(--ink)}
 /* less empty space between the 28 boxes and "How we teach", which now follows them */
-#all{padding-bottom:48px}
-#teach{padding-top:64px}
+#all{padding-bottom:28px}
+#teach{padding-top:44px;padding-bottom:72px}
+/* HOW WE TEACH, COMPACT (laptops and larger): the four rows sit two by two, so the whole part fits on one screen.
+   In each one: "Instead of ..." on one grey line, then the heading and its short text beside the yellow bar. */
+@media (min-width:981px){
+  .versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:30px}
+  .vrow{display:block;padding:22px 0 24px}
+  .versus .vrow:nth-child(-n+2){border-top:0}
+  .vrow .old{font-size:14px;margin-bottom:10px}
+  .vrow .old .inst{display:inline;margin:0 6px 0 0}
+  .vrow h3{font-size:20px}
+  .vrow .new p{margin-top:6px;font-size:16px;max-width:none}
+}
 #all h2{max-width:none}
 /* the table: seven boxes to a row */
 .boxgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:44px}
