@@ -19,7 +19,8 @@
 .hwcopy h2,.learn h2,.ways h2,.skills h2,.mission h2,.news h2{font-size:clamp(26px,2.7vw,38px);line-height:1.18;margin-top:18px}
 
 /* 1. Hero --------------------------------------------------- */
-.hero{min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+/* 76vh = the hero fills about three quarters of the first screen, so the start of the robot section shows under it and invites scrolling (100vh would fill the whole screen) */
+.hero{min-height:76vh;display:flex;flex-direction:column;overflow:hidden}
 .heroin{flex:1;display:flex;align-items:center;gap:24px;padding:24px 36px 72px;position:relative;z-index:1}
 .herotext{flex:0 0 min(560px,44vw)}
 .hero h1{font-size:clamp(34px,3.9vw,58px);line-height:1.12;font-weight:700;letter-spacing:-.035em}
