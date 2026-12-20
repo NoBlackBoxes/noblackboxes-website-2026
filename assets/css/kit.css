@@ -26,10 +26,25 @@
 .facts{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#c9c7c0}
 .facts li{display:flex;align-items:center;gap:9px}
 .facts li::before{content:"";width:6px;height:6px;background:var(--yellow)}
-/* the photographs: a large one on top, two small ones under it, all on white */
-.kitpics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.kitpics img{display:block;width:100%;height:auto;background:#fff}
-.kitpics .main{grid-column:1 / -1}
+/* ONE PICTURE THAT CHANGES BY ITSELF. The three photographs lie on top of each other in a white frame,
+   and each one is shown in turn. 9s = the whole round of three; each photograph gets three seconds. */
+.kitpics{position:relative;background:#fff;aspect-ratio:4/3.4}
+.kitpics img{position:absolute;left:0;top:0;width:100%;height:calc(100% - 52px);object-fit:contain;display:block;opacity:0;animation:kitshow 9s infinite}
+.kitpics img:nth-of-type(2){animation-delay:3s}
+.kitpics img:nth-of-type(3){animation-delay:6s}
+@keyframes kitshow{0%{opacity:0}5%,33%{opacity:1}38%,100%{opacity:0}}
+/* the three labels under the picture: the one whose photograph is showing turns yellow */
+.kithero .kitcap{position:absolute;left:0;right:0;bottom:0;height:52px;margin:0;max-width:none;display:flex;align-items:center;gap:6px;padding:0 14px;border-top:1px solid #dddbd4;font-family:var(--mono);font-size:11px;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.kitcap span{padding:6px 10px;opacity:.4;animation:kitlabel 9s infinite}
+.kitcap span:nth-child(2){animation-delay:3s}
+.kitcap span:nth-child(3){animation-delay:6s}
+@keyframes kitlabel{0%{opacity:.4;background:none}5%,33%{opacity:1;background:var(--yellow)}38%,100%{opacity:.4;background:none}}
+/* people who ask their device for less motion see the robot only, without the changes */
+@media (prefers-reduced-motion:reduce){
+  .kitpics img,.kitcap span{animation:none}
+  .kitpics img:first-of-type{opacity:1}
+  .kitcap span:first-child{opacity:1;background:var(--yellow)}
+}
 
 /* 2. What is included -------------------------------------- */
 .links{margin-top:20px!important}

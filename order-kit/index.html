@@ -26,7 +26,8 @@
 <!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
      and adds its own few rules for the price, the photographs and the quotes (kit.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
-<link rel="stylesheet" href="/assets/css/kit.css">
+<!-- the "?v=2" makes browsers fetch the newest file instead of a saved copy: raise the number each time the file changes -->
+<link rel="stylesheet" href="/assets/css/kit.css?v=2">
 </head>
 <body>
 
@@ -53,11 +54,14 @@
         <li>Open source, and yours to keep</li>
       </ul>
     </div>
-    <!-- three photographs: the built robot large, the box and its contents small -->
+    <!-- ONE PICTURE THAT CHANGES BY ITSELF: the robot, then the box, then what is inside. Each one shows for three seconds (kit.css).
+         Under the picture, the label of the one that is showing lights up in yellow.
+         To change a photograph, change its file name after src=. Keep the three photographs and the three labels in the same order. -->
     <div class="kitpics">
-      <img class="main" src="/image/Kit/kit-robot.webp" alt="The NB3 robot, assembled" width="1200" height="900">
+      <img src="/image/Kit/kit-robot.webp" alt="The NB3 robot, assembled" width="1200" height="900">
       <img src="/image/Kit/kit-box.webp" alt="The kit box" width="1200" height="900">
       <img src="/image/Kit/kit-contents.webp" alt="The boxes inside the kit" width="1200" height="900">
+      <p class="kitcap" aria-hidden="true"><span>The robot you build</span><span>The box it comes in</span><span>What is inside</span></p>
     </div>
   </div>
 </section>
@@ -75,7 +79,7 @@
       </div>
       <div>
         <h3>The course</h3>
-        <p>50 hours of video lectures and hands-on exercises across 28 topics, from electronics to computing, networks and machine learning. Online, at your own pace.</p>
+        <p>Video lectures and hands-on exercises across 28 topics, from electronics to computing, networks and machine learning. Online, at your own pace.</p>
         <p class="links"><a class="quiet" href="/curriculum/">See the curriculum</a></p>
       </div>
       <div>
@@ -104,9 +108,8 @@
     <!-- OTHER WAYS TO LEARN: a framed box, for someone who decides this option is not for them -->
     <div class="otherways">
       <h3>Not quite right for you? Other ways to learn.</h3>
-      <!-- until the schools and universities pages exist, the second button is an email.
-           Later: <a href="/for-schools/">For schools</a> <a href="/for-universities/">For universities and institutes</a> -->
-      <p class="owlinks"><a href="/online-courses/">Live courses</a> <a href="mailto:info@noblackboxes.org?subject=A%20course%20for%20our%20school%20or%20university">For schools and universities: write to us</a></p>
+      <!-- two links: the Live courses page and the Tailored courses page -->
+      <p class="owlinks"><a href="/online-courses/">Live courses</a> <a href="/tailored-courses/">Tailored courses for schools, institutes and companies</a></p>
     </div>
   </div>
 </section>
@@ -135,38 +138,7 @@
   </div>
 </section>
 
-<!-- ============ 5. WHAT STUDENTS SAY ============ -->
-<!-- one <figure> per quote. To add a quote, copy one <figure> ... </figure> block -->
-<section class="fsec said-sec" id="words">
-  <div class="fin">
-    <span class="kicker">What students say</span>
-    <h2>In their <mark>own words.</mark></h2>
-    <div class="said">
-      <figure>
-        <blockquote>I didn't know anything about coding or robotics. I always assumed I wouldn't enjoy it. The instructors were so patient, I stopped caring if I made mistakes because everyone was so supportive. It made my problem solving skills so much better.</blockquote>
-        <figcaption>Build a Brain participant · London</figcaption>
-      </figure>
-      <figure>
-        <blockquote>Every session was exciting. I was never bored. One of the best opportunities for young people in London, passionate instructors who teach hard to learn topics in a way that actually makes sense.</blockquote>
-        <figcaption>Build a Brain participant · London</figcaption>
-      </figure>
-      <figure>
-        <blockquote>What an amazing course, it really sparked my interest in robotics and machine learning. I loved it. The worst part was that it was too short.</blockquote>
-        <figcaption>NB3 Intensive participant</figcaption>
-      </figure>
-      <figure>
-        <blockquote>It was very beneficial. I learnt a lot. I love the experience, it helped me start my interest in robotics. Recommend to any student looking to apply for a career in STEM.</blockquote>
-        <figcaption>Build a Brain participant</figcaption>
-      </figure>
-      <figure>
-        <blockquote>A great experience that has given an open path introducing robotics and the fundamentals of technology for those who may lack basic understanding. Would love to do it all again.</blockquote>
-        <figcaption>Build a Brain participant · London</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 6. ORDER, AND WHERE THE MONEY GOES ============ -->
+<!-- ============ 5. ORDER, AND WHERE THE MONEY GOES ============ -->
 <section class="fsec partner wall" id="order">
   <div class="fin">
     <span class="kicker">Our mission</span>
