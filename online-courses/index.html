@@ -5,18 +5,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live online courses — No Black Boxes</title>
+<title>Live courses — No Black Boxes</title>
 
 <!-- SEO: Primary meta tags -->
-<meta name="description" content="Live online courses taught by the No Black Boxes team, for ages 15 to 18, adults and scientists: Build a Brain, No Black Boxes Intensive and the Experimental Neuroscience Bootcamp. 2027 dates announced soon.">
+<meta name="description" content="Live courses taught by the No Black Boxes team. Online for ages 16 to 18, adults and scientists: Build a Brain, No Black Boxes Intensive and the Experimental Neuroscience Bootcamp. In person in London for secondary school students.">
 <meta name="author" content="No Black Boxes">
 <link rel="canonical" href="https://www.noblackboxes.org/online-courses/">
 
 <!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.noblackboxes.org/online-courses/">
-<meta property="og:title" content="Live online courses — No Black Boxes">
-<meta property="og:description" content="Live online courses taught by the No Black Boxes team, for ages 15 to 18, adults and scientists. 2027 dates announced soon.">
+<meta property="og:title" content="Live courses — No Black Boxes">
+<meta property="og:description" content="Live courses taught by the No Black Boxes team: online for ages 16 to 18, adults and scientists, and in person in London.">
 <meta property="og:image" content="https://www.noblackboxes.org/image/Courses/course-build-a-brain.webp">
 <meta property="og:site_name" content="No Black Boxes">
 <meta property="og:locale" content="en_GB">
@@ -26,7 +26,8 @@
 <!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
      and adds its own few rules for the course cards, the questions and the newsletter form (courses.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
-<link rel="stylesheet" href="/assets/css/courses.css">
+<!-- the "?v=2" makes browsers fetch the newest file instead of a saved copy: raise the number each time the file changes -->
+<link rel="stylesheet" href="/assets/css/courses.css?v=2">
 </head>
 <body>
 
@@ -34,29 +35,33 @@
 <section class="pagehero courseshero wall">
   {% include nav-new.html %}
   <div class="pageheroin">
-    <span class="kicker">Live online courses</span>
+    <span class="kicker">Live courses</span>
     <h1>Build the robot with the team.</h1>
     <!-- the yellow line under the title -->
-    <p class="herosub">Three courses. 2027 dates announced soon.</p>
+    <p class="herosub">Online for everyone. In person in London.</p>
   </div>
 </section>
 
-<!-- ============ 2. THE THREE COURSES ============ -->
-<!-- One box per course. To change a date, change the text inside <p class="when">.
+<!-- ============ 2. THE COURSES ============ -->
+<!-- Two parts, each under its own heading:
+     ONLINE: three boxes, one per course, taught live online.
+     IN PERSON, IN LONDON: one wide box for Build a Brain in London, with a button to its own page.
+     One box per course. To change a date, change the text inside <p class="when">.
      When applications open, replace the "Express your interest" link with the application form link. -->
 <section class="fsec dots" id="courses">
   <div class="fin">
+    <!-- the heading of the first part -->
+    <div class="sechead"><h2>Online</h2><span>Three courses, taught live by our team, wherever you are. 2027 dates announced soon.</span></div>
     <div class="courses">
 
       <article class="course">
         <img src="/image/Courses/course-build-a-brain.webp" alt="A secondary school student building the NB3 robot" width="1000" height="750">
         <div class="coursein">
-          <span class="tag">Ages 15 to 18 · Secondary school</span>
+          <span class="tag">Ages 16 to 18 · Secondary school</span>
           <h3>Build a Brain</h3>
-          <!-- the 2027 group is full: point to the newsletter for the next London group, and offer a visit -->
-          <p class="when">2027 group selected</p>
-          <p class="cardnote">A new group for London school students opens soon. Join the newsletter to hear first. Want to see the course in action at the London AI Campus? <a href="mailto:info@noblackboxes.org?subject=Visit%20Build%20a%20Brain%20at%20the%20London%20AI%20Campus">Write to us</a>.</p>
-          <a class="buy" href="#newsletter">Join the newsletter</a>
+          <p class="when">Dates to be announced</p>
+          <p class="cardnote">For school students anywhere. The robot kit is sent to you.</p>
+          <a class="buy" href="mailto:info@noblackboxes.org?subject=Interest%3A%20Build%20a%20Brain%20online">Express your interest</a>
         </div>
       </article>
 
@@ -83,7 +88,26 @@
       </article>
 
     </div>
+
+    <!-- the line about prices belongs to the three online courses, so it sits right under them -->
     <p class="hint">A course with the kit is £950, or £350 with a borrowed kit. <a href="#prices">See the prices</a>. To hear the dates first, <a href="#newsletter">join the newsletter</a>.</p>
+
+    <!-- the second part: the course that runs in a room, in London -->
+    <div class="sechead second"><h2>In person, in London</h2><span>One course, for London school students.</span></div>
+    <!-- one wide box: the photograph on the left, the words on the right.
+         The two labels say where it stands today: change them when the course opens for the rest of London.
+         The button goes to the Build a Brain in London page. -->
+    <article class="course wide">
+      <img src="/image/london/hero.webp" alt="A student holds up the robot she built during Build a Brain in London" width="1800" height="1201">
+      <div class="coursein">
+        <span class="tag">Ages 16 to 18 · Secondary school</span>
+        <h3>Build a Brain in London</h3>
+        <div class="whens"><p class="when closed">Camden schools: 2027 group selected</p><p class="when">Other London schools: coming</p></div>
+        <p class="cardnote">The same course, in a room with our team and your own robot on the table. Today it is for students at Camden schools. A course for any London school is on its way. Want to see the course in action at the London AI Campus? <a href="mailto:info@noblackboxes.org?subject=Visit%20Build%20a%20Brain%20at%20the%20London%20AI%20Campus">Write to us</a>.</p>
+        <a class="buy" href="/build-a-brain-london/">See Build a Brain in London</a>
+      </div>
+    </article>
+
   </div>
 </section>
 

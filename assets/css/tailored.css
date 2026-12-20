@@ -1,0 +1,91 @@
+/* ============================================================
+   No Black Boxes: styles used only on the "Tailored courses" page
+   (sections and titles come from foundation.css; colours, fonts,
+    buttons, the top bar and the footer from site.css)
+
+   Contents
+   1. Page header and small shared pieces
+   2. Who it is for: the three groups and the animation of the 28 boxes
+   3. How it works: three steps with big yellow numbers
+   4. What you get: five items in one row
+   5. Phones and small screens
+   ============================================================ */
+
+/* 1. Page header and small shared pieces -------------------- */
+/* the yellow line under the title */
+.pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
+/* a thin line between sections on paper */
+.sep{border-top:1px solid var(--ink)}
+/* the heading of a part: its name in big letters, one line of words beside it, and a black line underneath */
+.sechead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:0 0 28px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.fsec .sechead h2{font-family:var(--mono);font-size:26px;letter-spacing:-.03em;margin:0;max-width:none}
+.sechead span{font-size:16px;color:var(--soft)}
+/* the line "Not one of these?" */
+.hint{margin-top:28px!important;max-width:none!important;font-size:16px!important}
+.hint a{text-underline-offset:4px}
+
+/* 2. Who it is for ------------------------------------------ */
+/* the three groups on the left, the black panel with the squares on the right */
+.tshow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.tdoors{display:flex;flex-direction:column;gap:14px}
+/* one group: pale while it waits */
+.tdoor{flex:1;background:#fff;border:1px solid var(--line);border-left:8px solid var(--line);padding:18px 24px 20px;cursor:pointer;opacity:.55;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.tdoor h3{font-size:24px;margin-top:6px}
+.tdoor p{margin-top:8px;font-size:16px;line-height:1.5;max-width:none}
+.tdoor p b{font-family:var(--mono);letter-spacing:-.02em}
+.tdoor .links{margin-top:10px}
+.tdoor:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* the group whose boxes are showing: full colour, a thick yellow bar on its left */
+.tshow[data-on="0"] .tdoor[data-door="0"],.tshow[data-on="1"] .tdoor[data-door="1"],.tshow[data-on="2"] .tdoor[data-door="2"]{opacity:1;border-color:var(--ink);border-left-color:var(--yellow);box-shadow:6px 6px 0 var(--ink)}
+
+/* the black panel with the 28 squares */
+.tpanel{background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:36px 20px}
+.tlabel{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+.tlabel.low{color:#a3a19a;font-weight:400}
+/* 28 squares, 7 in a row, like the table on the Curriculum page */
+.tgrid{display:grid;grid-template-columns:repeat(7,44px);gap:12px}
+.tgrid i{width:44px;height:44px;border:2px solid #5a5a55;display:block;transition:background .35s,border-color .35s,transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .4s,opacity .5s}
+/* SCHOOLS (data-on="0"): the squares marked a turn yellow one after the other, like a path */
+.tshow[data-on="0"] .tgrid .a{background:var(--yellow);border-color:var(--yellow);transition-delay:calc(var(--ka)*.14s)}
+/* RESEARCH INSTITUTES (data-on="1"): the squares marked b turn yellow and grow a stack behind them: fewer boxes, much deeper */
+.tshow[data-on="1"] .tgrid .b{background:var(--yellow);border-color:var(--yellow);box-shadow:5px -5px 0 #c9a700,10px -10px 0 #957c00,15px -15px 0 #5f4f00;transition-delay:calc(var(--kb)*.14s),calc(var(--kb)*.14s),0s,calc(.5s + var(--kb)*.14s),0s}
+/* COMPANIES (data-on="2"): the few squares marked c turn yellow and grow, and all the others fade */
+.tshow[data-on="2"] .tgrid .c{background:var(--yellow);border-color:var(--yellow);transform:scale(1.3);transition-delay:calc(var(--kc)*.2s)}
+.tshow[data-on="2"] .tgrid i:not(.c){opacity:.25}
+
+/* 3. How it works ------------------------------------------- */
+/* three steps side by side */
+.tsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.tstep{border-top:4px solid var(--yellow);padding-top:22px}
+/* the big number in a yellow square */
+.tnum{width:64px;height:64px;font-family:var(--mono);font-weight:700;font-size:42px;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--yellow)}
+.tstep h3{margin-top:18px;font-size:22px}
+.tstep p{margin-top:8px}
+.tstep .links{margin-top:12px}
+
+/* 4. What you get ------------------------------------------- */
+/* five items in one row, each under a black line */
+.tgets{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.tgets li{border-top:2px solid var(--ink);padding-top:16px;font-size:16px;line-height:1.5}
+.tgets b{display:block;font-family:var(--mono);font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+.tgets a{color:inherit;font-weight:600;text-underline-offset:3px;white-space:nowrap}
+
+/* 5. Phones and small screens ------------------------------- */
+@media (max-width:980px){
+  /* the black panel goes on top and stays in view while the three groups scroll under it */
+  .tshow{grid-template-columns:1fr;gap:18px}
+  .tpanel{order:-1;position:sticky;top:0;z-index:2;padding:20px 12px;gap:14px}
+  .tgrid{grid-template-columns:repeat(7,30px);gap:8px}
+  .tgrid i{width:30px;height:30px}
+  .tshow[data-on="1"] .tgrid .b{box-shadow:3px -3px 0 #c9a700,6px -6px 0 #957c00,9px -9px 0 #5f4f00}
+  .tdoor h3{font-size:21px}
+  .tsteps{grid-template-columns:1fr;gap:32px}
+  .tgets{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .tgets{grid-template-columns:1fr}
+}
+/* people who ask their device for less motion: the squares change without gliding */
+@media (prefers-reduced-motion:reduce){
+  .tgrid i,.tdoor{transition:none!important}
+}

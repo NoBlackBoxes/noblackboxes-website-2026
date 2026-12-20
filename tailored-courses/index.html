@@ -1,0 +1,164 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailored courses — No Black Boxes</title>
+
+<!-- SEO: Primary meta tags -->
+<meta name="description" content="No Black Boxes tailors its hands-on course for schools, research institutes and companies. In person or online. We teach it, or we train your own teachers to.">
+<meta name="author" content="No Black Boxes">
+<link rel="canonical" href="https://www.noblackboxes.org/tailored-courses/">
+
+<!-- SEO: Open Graph (controls how the page appears when shared on LinkedIn, WhatsApp, Facebook etc) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.noblackboxes.org/tailored-courses/">
+<meta property="og:title" content="Tailored courses — No Black Boxes">
+<meta property="og:description" content="We tailor the course for schools, research institutes and companies. In person or online.">
+<meta property="og:image" content="https://www.noblackboxes.org/image/london/hero.webp">
+<meta property="og:site_name" content="No Black Boxes">
+<meta property="og:locale" content="en_GB">
+
+{% include head-new.html %}
+
+<!-- Styles: this page shares its sections and titles with the Foundation page (foundation.css),
+     and adds its own rules for the animation of the 28 boxes, the three steps and the list of what you get (tailored.css) -->
+<link rel="stylesheet" href="/assets/css/foundation.css">
+<link rel="stylesheet" href="/assets/css/tailored.css?v=1">
+</head>
+<body>
+
+<!-- ============ 1. PAGE HEADER ============ -->
+<section class="pagehero wall">
+  {% include nav-new.html %}
+  <div class="pageheroin">
+    <span class="kicker">For your group</span>
+    <h1>We tailor the course for you.</h1>
+    <!-- the yellow line under the title -->
+    <p class="herosub">For schools, research institutes and companies.</p>
+    <p>In person or online. We teach it, or we train your own teachers to.</p>
+    <div class="cta">
+      <!-- the button opens an email to us -->
+      <a class="buy" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group">Talk to us about your group</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. THREE KINDS OF GROUPS ============ -->
+<!-- the three kinds of groups on the left, one animation of the 28 boxes on the right -->
+<section class="fsec dots" id="groups">
+  <div class="fin">
+    <div class="sechead"><h2>Who it is for</h2><span>The robot is always the same. The boxes you open are yours.</span></div>
+
+    <!-- ONE ANIMATION FOR THE THREE KINDS OF GROUPS.
+         On the right: the curriculum as 28 small squares. On the left: the three kinds of groups.
+         Every few seconds the next group lights up, and the squares show which boxes that group opens (tailored.js).
+         Pointing at a group, or tapping it, shows its boxes straight away.
+         data-on="0" below says which group shows when the page opens: 0 = schools, 1 = institutes, 2 = companies. -->
+    <div class="tshow" id="tshow" data-on="0">
+
+      <div class="tdoors">
+        <!-- SCHOOLS: the link goes to the London page -->
+        <div class="tdoor" data-door="0" tabindex="0">
+          <span class="tag">Students aged 16 to 18</span>
+          <h3>Schools</h3>
+          <p><b>A path from sensors to AI.</b> A weekly course that ends with a project of their own and a certificate.</p>
+          <p class="links"><a class="quiet" href="/build-a-brain-london/">Example: teenagers in London build robot brains</a></p>
+        </div>
+        <!-- RESEARCH INSTITUTES: until their own page exists, the link opens an email.
+             When the page for the Sainsbury Wellcome Centre and the Crick exists, replace the whole <a ...> line with:
+             <a class="quiet" href="/THE-NEW-PAGE/">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</a> -->
+        <div class="tdoor" data-door="1" tabindex="0">
+          <span class="tag">Master's students, PhD students and researchers</span>
+          <h3>Universities and research institutes</h3>
+          <p><b>Fewer boxes, much deeper.</b> An intensive course on the boxes your research needs, as at the Sainsbury Wellcome Centre and the Francis Crick Institute.</p>
+          <p class="links"><a class="quiet" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20institute">Write to us</a></p>
+        </div>
+        <!-- COMPANIES: the link opens an email -->
+        <div class="tdoor" data-door="2" tabindex="0">
+          <span class="tag">Teams who work with technology</span>
+          <h3>Companies</h3>
+          <p><b>Only the boxes you need.</b> A short intensive for people who want to understand what is inside the technology they use.</p>
+          <p class="links"><a class="quiet" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20company">Write to us</a></p>
+        </div>
+      </div>
+
+      <!-- THE 28 SQUARES. A square with the letter a lights up for schools, b for institutes, c for companies
+           (a square can have more than one letter). The numbers after --k are the order in which they light up. -->
+      <div class="tpanel" aria-hidden="true">
+        <span class="tlabel">The curriculum</span>
+        <div class="tgrid"><i></i><i></i><i></i><i></i><i class="a b" style="--ka:0;--kb:0"></i><i class="a" style="--ka:1"></i><i class="a" style="--ka:2"></i><i class="b" style="--kb:1"></i><i></i><i></i><i class="b" style="--kb:2"></i><i></i><i></i><i></i><i class="a c" style="--ka:3;--kc:0"></i><i class="b" style="--kb:3"></i><i class="a" style="--ka:4"></i><i class="a" style="--ka:5"></i><i class="c" style="--kc:1"></i><i></i><i class="a" style="--ka:6"></i><i></i><i></i><i class="c" style="--kc:2"></i><i></i><i class="b" style="--kb:4"></i><i class="b" style="--kb:5"></i><i class="a c" style="--ka:7;--kc:3"></i></div>
+        <span class="tlabel low">28 boxes &middot; one robot</span>
+      </div>
+
+    </div>
+    <!-- one line for everybody else -->
+    <p class="hint">Not one of these? Anyone can ask for a tailored course. <a href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group">Write to us</a>.</p>
+  </div>
+</section>
+
+<!-- ============ 3. HOW IT WORKS ============ -->
+<!-- three steps, each with a big yellow number -->
+<section class="fsec sep" id="how">
+  <div class="fin">
+    <span class="kicker">How it works</span>
+    <h2>One course, <mark>shaped to your group.</mark></h2>
+    <p class="lead">Every tailored course uses the same robot kit and the same curriculum of 28 boxes. What we change is which boxes you open, how deep you go, and how long it takes.</p>
+    <div class="tsteps">
+      <div class="tstep">
+        <span class="tnum">1</span>
+        <h3>You tell us about your group.</h3>
+        <p>Who they are, what they already know, and how much time you have.</p>
+      </div>
+      <div class="tstep">
+        <span class="tnum">2</span>
+        <h3>We shape the course.</h3>
+        <p>We choose the boxes, the depth and the timetable with you.</p>
+        <p class="links"><a class="quiet" href="/curriculum/">See the 28 boxes</a></p>
+      </div>
+      <div class="tstep">
+        <span class="tnum">3</span>
+        <h3>We teach it, or you do.</h3>
+        <p>Our team teaches your group, in person or online. Or we train your teachers and give them the recorded lectures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. WHAT YOU GET ============ -->
+<!-- five short items in one row -->
+<section class="fsec sep dots" id="get">
+  <div class="fin">
+    <span class="kicker">What you get</span>
+    <h2>Everything <mark>to run the course.</mark></h2>
+    <ul class="tgets">
+      <li><b>The robot kits</b>One for each student. <a href="/hardware/">See the robot</a></li>
+      <li><b>The full curriculum</b>All 28 boxes, with the tasks for each.</li>
+      <li><b>Filmed lectures</b>By neuroscientists and engineers.</li>
+      <li><b>Teaching, or training</b>By our team, for your students or for your teachers.</li>
+      <li><b>A certificate</b>For everyone who finishes a project.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5. TALK TO US ============ -->
+<section class="fsec partner wall" id="talk">
+  <div class="fin">
+    <span class="kicker">Start here</span>
+    <h2>Tell us about <mark>your group.</mark></h2>
+    <p class="lead">Write to us and we will reply with what a course for you could look like.</p>
+    <div class="cta">
+      <a class="buy" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group&amp;body=Who%20we%20are%3A%0AWho%20the%20course%20is%20for%2C%20and%20how%20many%20people%3A%0AIn%20person%20or%20online%3A%0AWhen%3A%0A">Talk to us about your group</a>
+    </div>
+  </div>
+</section>
+
+{% include footer-new.html %}
+
+<!-- This page's own script: it lights up the boxes of each kind of group in turn -->
+<script src="/assets/js/tailored.js?v=1"></script>
+
+</body>
+</html>

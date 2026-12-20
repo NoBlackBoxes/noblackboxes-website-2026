@@ -97,3 +97,27 @@
 /* the short note on a course card (Build a Brain: group selected, next group, visits) */
 .course .cardnote{margin:6px 0 18px;font-size:15px;line-height:1.5}
 .course .cardnote a{color:inherit;font-weight:600;text-underline-offset:3px}
+
+/* THE TWO PARTS OF THE COURSES: "Online" and "In person, in London" --------------- */
+/* the heading of a part: its name in big letters, one line of words beside it, and a black line underneath */
+.sechead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:0 0 24px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.fsec .sechead h2{font-family:var(--mono);font-size:26px;letter-spacing:-.03em;margin:0;max-width:none}
+.sechead span{font-size:16px;color:var(--soft)}
+/* the second heading sits well below the three boxes */
+.sechead.second{margin-top:72px}
+/* the wide box for the course in London: the photograph on the left, the words on the right */
+.course.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.course.wide img{height:100%;aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--ink)}
+.course.wide .coursein{justify-content:center;padding:28px 32px 30px}
+.course.wide .cardnote{font-size:16px;max-width:62ch;margin:14px 0 22px}
+.course.wide .buy{margin-top:0}
+/* the two labels side by side */
+.whens{display:flex;flex-wrap:wrap;gap:0 8px}
+.whens .when{margin-bottom:0!important}
+@media (max-width:980px){
+  /* on small screens the photograph goes on top, like the other boxes */
+  .course.wide{display:flex;max-width:520px}
+  .course.wide img{height:auto;aspect-ratio:3/2;min-height:0;border-right:0;border-bottom:1px solid var(--ink)}
+  .course.wide .coursein{padding:22px 24px 26px}
+  .sechead.second{margin-top:52px}
+}
