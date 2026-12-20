@@ -26,75 +26,73 @@
 <!-- Styles: this page shares its sections and titles with the Foundation page (foundation.css),
      and adds its own rules for the animation of the 28 boxes, the three steps and the list of what you get (tailored.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
-<link rel="stylesheet" href="/assets/css/tailored.css?v=4">
+<link rel="stylesheet" href="/assets/css/tailored.css?v=5">
 </head>
 <body>
 
-<!-- ============ 1. PAGE HEADER ============ -->
-<!-- the same short header as the Live courses page: small line, title, yellow line -->
+<!-- ============ 1. PAGE HEADER, WITH THE ANIMATION ============ -->
+<!-- On the left: the title, then the three kinds of groups, one under the other.
+     On the right: the curriculum as 28 small squares.
+     Every few seconds the next group lights up, and the squares show which boxes that group opens (tailored.js).
+     Pointing at a group, or tapping it, shows its boxes straight away.
+     Only the group that is lit shows its two small lines (who it is for, and its example); they are inside <div class="tmore">.
+     data-on="0" below says which group shows when the page opens: 0 = schools, 1 = institutes, 2 = companies. -->
 <section class="pagehero tailhero wall">
   {% include nav-new.html %}
-  <div class="pageheroin">
-    <span class="kicker">For your group</span>
-    <h1>We tailor the course for you.</h1>
-    <!-- the yellow line under the title -->
-    <p class="herosub">For schools, research institutes and companies. In person or online.</p>
-  </div>
-</section>
+  <div class="pageheroin tshow" id="tshow" data-on="0">
 
-<!-- ============ 2. THREE KINDS OF GROUPS ============ -->
-<!-- the three kinds of groups on the left, one animation of the 28 boxes on the right -->
-<section class="fsec dots" id="groups">
-  <div class="fin">
-    <div class="sechead"><h2>Who it is for</h2><span>The robot is always the same. The boxes you open are yours.</span></div>
-
-    <!-- ONE ANIMATION FOR THE THREE KINDS OF GROUPS.
-         On the right: the curriculum as 28 small squares. On the left: the three kinds of groups.
-         Every few seconds the next group lights up, and the squares show which boxes that group opens (tailored.js).
-         Pointing at a group, or tapping it, shows its boxes straight away.
-         data-on="0" below says which group shows when the page opens: 0 = schools, 1 = institutes, 2 = companies. -->
-    <div class="tshow" id="tshow" data-on="0">
+    <div class="tailtext">
+      <span class="kicker">For your group</span>
+      <h1>We tailor the course for&nbsp;you.</h1>
+      <!-- the yellow line under the title -->
+      <p class="herosub">The robot is always the same.<br>The boxes you open are yours.</p>
 
       <div class="tdoors">
         <!-- SCHOOLS: the link goes to the London page -->
         <div class="tdoor" data-door="0" tabindex="0">
-          <span class="tag">Students aged 16 to 18</span>
           <h3>Schools</h3>
-          <p class="links"><a class="quiet" href="/build-a-brain-london/">Example: teenagers in London build robot brains</a></p>
+          <div class="tmore">
+            <span class="tag">Students aged 16 to 18</span>
+            <p class="links"><a class="quiet" href="/build-a-brain-london/">Example: teenagers in London build robot brains</a></p>
+            </div>
         </div>
         <!-- RESEARCH INSTITUTES: the example is plain words until its own page exists.
              When the page for the Sainsbury Wellcome Centre and the Crick exists, replace the whole <p class="links eg">...</p> line with:
              <p class="links"><a class="quiet" href="/THE-NEW-PAGE/">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</a></p> -->
         <div class="tdoor" data-door="1" tabindex="0">
-          <span class="tag">Master's students, PhD students and researchers</span>
           <h3>Universities and research institutes</h3>
-          <p class="links eg">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</p>
+          <div class="tmore">
+            <span class="tag">Master's students, PhD students and researchers</span>
+            <p class="links eg">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</p>
+            </div>
         </div>
         <!-- COMPANIES: the link opens an email -->
         <div class="tdoor" data-door="2" tabindex="0">
-          <span class="tag">Teams who work with technology</span>
           <h3>Companies</h3>
-          <p class="links"><a class="quiet" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20company">Write to us</a></p>
+          <div class="tmore">
+            <span class="tag">Teams who work with technology</span>
+            <p class="links"><a class="quiet" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20company">Write to us</a></p>
+            </div>
         </div>
       </div>
-
-      <!-- THE 28 SQUARES. A square with the letter a lights up for schools, b for institutes, c for companies
-           (a square can have more than one letter). The numbers after --k are the order in which they light up. -->
-      <div class="tpanel" aria-hidden="true">
-        <span class="tlabel">The curriculum</span>
-        <div class="tgrid"><i></i><i class="b" style="--kb:0"></i><i></i><i></i><i class="a b" style="--ka:0;--kb:1"></i><i class="a b" style="--ka:1;--kb:2"></i><i class="a b" style="--ka:2;--kb:3"></i><i class="b" style="--kb:4"></i><i class="b" style="--kb:5"></i><i></i><i class="b" style="--kb:6"></i><i class="b" style="--kb:7"></i><i></i><i></i><i class="a b c" style="--ka:3;--kb:8;--kc:0"></i><i class="b" style="--kb:9"></i><i class="a b" style="--ka:4;--kb:10"></i><i class="a b" style="--ka:5;--kb:11"></i><i class="c" style="--kc:1"></i><i class="c" style="--kc:2"></i><i class="a c" style="--ka:6;--kc:3"></i><i></i><i></i><i class="c" style="--kc:4"></i><i></i><i class="b" style="--kb:12"></i><i class="b" style="--kb:13"></i><i class="a b c" style="--ka:7;--kb:14;--kc:5"></i></div>
-        <span class="tlabel low">28 boxes &middot; one robot</span>
-      </div>
-
+      <!-- one line for everybody else -->
+      <p class="tanyone">Not one of these? Anyone can ask for a tailored course, in person or online. <a href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group">Write to us</a>.</p>
     </div>
-    <!-- one line for everybody else -->
-    <p class="hint">Not one of these? Anyone can ask for a tailored course. <a href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group">Write to us</a>.</p>
+
+    <!-- THE 28 SQUARES. A square with the letter a lights up for schools, b for institutes, c for companies
+         (a square can have more than one letter). The numbers after --k are the order in which they light up. -->
+    <div class="tpanel" aria-hidden="true">
+      <span class="tlabel">The curriculum</span>
+      <div class="tgrid"><i></i><i class="b" style="--kb:0"></i><i></i><i></i><i class="a b" style="--ka:0;--kb:1"></i><i class="a b" style="--ka:1;--kb:2"></i><i class="a b" style="--ka:2;--kb:3"></i><i class="b" style="--kb:4"></i><i class="b" style="--kb:5"></i><i></i><i class="b" style="--kb:6"></i><i class="b" style="--kb:7"></i><i></i><i></i><i class="a b c" style="--ka:3;--kb:8;--kc:0"></i><i class="b" style="--kb:9"></i><i class="a b" style="--ka:4;--kb:10"></i><i class="a b" style="--ka:5;--kb:11"></i><i class="c" style="--kc:1"></i><i class="c" style="--kc:2"></i><i class="a c" style="--ka:6;--kc:3"></i><i></i><i></i><i class="c" style="--kc:4"></i><i></i><i class="b" style="--kb:12"></i><i class="b" style="--kb:13"></i><i class="a b c" style="--ka:7;--kb:14;--kc:5"></i></div>
+      <span class="tlabel low">28 boxes &middot; one robot</span>
+    </div>
+
   </div>
 </section>
 
-<!-- ============ 3. HOW IT WORKS ============ -->
+<!-- ============ 2. HOW IT WORKS ============ -->
 <!-- three steps, each with a big yellow number -->
-<section class="fsec sep" id="how">
+<section class="fsec dots" id="how">
   <div class="fin">
     <span class="kicker">How it works</span>
     <h2>One course, <mark>shaped to your group.</mark></h2>
@@ -120,9 +118,9 @@
   </div>
 </section>
 
-<!-- ============ 4. WHAT YOU GET ============ -->
+<!-- ============ 3. WHAT YOU GET ============ -->
 <!-- five short items in one row -->
-<section class="fsec sep dots" id="get">
+<section class="fsec sep" id="get">
   <div class="fin">
     <span class="kicker">What you get</span>
     <h2>Everything <mark>to run the course.</mark></h2>
@@ -136,7 +134,7 @@
   </div>
 </section>
 
-<!-- ============ 5. TALK TO US ============ -->
+<!-- ============ 4. TALK TO US ============ -->
 <section class="fsec partner wall" id="talk">
   <div class="fin">
     <span class="kicker">Start here</span>
@@ -151,7 +149,7 @@
 {% include footer-new.html %}
 
 <!-- This page's own script: it lights up the boxes of each kind of group in turn -->
-<script src="/assets/js/tailored.js?v=1"></script>
+<script src="/assets/js/tailored.js?v=2"></script>
 
 </body>
 </html>

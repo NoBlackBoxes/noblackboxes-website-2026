@@ -4,53 +4,50 @@
     buttons, the top bar and the footer from site.css)
 
    Contents
-   1. Page header and small shared pieces
-   2. Who it is for: the three groups and the animation of the 28 boxes
+   1. Page header, with the animation
+   2. The three groups and the 28 squares
    3. How it works: three steps with big yellow numbers
    4. What you get: five items in one row
    5. Phones and small screens
    ============================================================ */
 
-/* 1. Page header and small shared pieces -------------------- */
-/* a short header, the same height as on the Live courses page */
-.tailhero .pageheroin{padding-top:44px;padding-bottom:44px}
+/* 1. Page header, with the animation ----------------------- */
+/* two columns on the black header: the words on the left, the squares on the right */
+.tailhero .pageheroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:64px;align-items:center;padding-top:44px;padding-bottom:52px}
 /* the title is the same size as on the Live courses and Curriculum pages */
 .tailhero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px}
-/* the yellow line under the title */
-.pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
+/* the yellow line under the title, on two short lines */
+.pagehero .herosub{margin-top:14px;font-family:var(--mono);font-weight:700;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:#FFD400;max-width:none}
 /* a thin line between sections on paper */
 .sep{border-top:1px solid var(--ink)}
-/* the heading of a part: its name in big letters, one line of words beside it, and a black line underneath */
-.sechead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin:0 0 28px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.fsec .sechead h2{font-family:var(--mono);font-size:26px;letter-spacing:-.03em;margin:0;max-width:none}
-.sechead span{font-size:16px;color:var(--soft)}
+
+/* 2. The three groups and the 28 squares -------------------- */
+/* the three groups, one under the other */
+.tdoors{margin-top:30px;display:flex;flex-direction:column;gap:8px}
+/* one group: grey while it waits, with a thin grey bar on its left */
+.tdoor{border-left:4px solid #3a3a37;padding:9px 0 9px 20px;cursor:pointer;opacity:.55;transition:opacity .4s,border-color .4s}
+.tdoor h3{font-family:var(--mono);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--chalk);transition:color .4s}
+/* the two small lines of a group stay folded away until that group is lit */
+.tmore{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s}
+.tshow[data-on="0"] .tdoor[data-door="0"] .tmore,.tshow[data-on="1"] .tdoor[data-door="1"] .tmore,.tshow[data-on="2"] .tdoor[data-door="2"] .tmore{max-height:110px;opacity:1}
+.tdoor .tag{display:block;margin-top:5px;color:#a3a19a}
+.pagehero .tdoor p{margin:8px 0 0;max-width:none;font-size:13px;line-height:1.5}
+.pagehero .tdoor .eg{font-family:var(--mono);color:#a3a19a}
+.tdoor:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+/* the group whose boxes are showing: bright, its name in yellow, a yellow bar on its left */
+.tshow[data-on="0"] .tdoor[data-door="0"],.tshow[data-on="1"] .tdoor[data-door="1"],.tshow[data-on="2"] .tdoor[data-door="2"]{opacity:1;border-left-color:var(--yellow)}
+.tshow[data-on="0"] .tdoor[data-door="0"] h3,.tshow[data-on="1"] .tdoor[data-door="1"] h3,.tshow[data-on="2"] .tdoor[data-door="2"] h3{color:var(--yellow)}
 /* the line "Not one of these?" */
-.hint{margin-top:28px!important;max-width:none!important;font-size:16px!important}
-.hint a{text-underline-offset:4px}
+.pagehero .tanyone{margin-top:22px;font-size:15px;max-width:44ch}
+.tanyone a{color:var(--chalk);font-weight:600;text-underline-offset:4px}
 
-/* 2. Who it is for ------------------------------------------ */
-/* the three groups on the left, the black panel with the squares on the right */
-.tshow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:stretch}
-.tdoors{display:flex;flex-direction:column;gap:14px}
-/* one group: pale while it waits */
-.tdoor{flex:1;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--line);border-left:8px solid var(--line);padding:18px 24px 20px;cursor:pointer;opacity:.55;transition:opacity .4s,border-color .4s,box-shadow .4s}
-.tdoor h3{font-size:24px;margin-top:6px}
-.tdoor p{margin-top:8px;font-size:16px;line-height:1.5;max-width:none}
-.tdoor p b{font-family:var(--mono);letter-spacing:-.02em}
-.tdoor .links{margin-top:12px}
-/* an example that has no page to go to yet: the same small letters as the links, without the underline */
-.tdoor .links.eg{font-family:var(--mono);font-size:13px;color:var(--soft)}
-.tdoor:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-/* the group whose boxes are showing: full colour, a thick yellow bar on its left */
-.tshow[data-on="0"] .tdoor[data-door="0"],.tshow[data-on="1"] .tdoor[data-door="1"],.tshow[data-on="2"] .tdoor[data-door="2"]{opacity:1;border-color:var(--ink);border-left-color:var(--yellow);box-shadow:6px 6px 0 var(--ink)}
-
-/* the black panel with the 28 squares */
-.tpanel{background:var(--night);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:36px 20px}
+/* the frame with the 28 squares, like the frame of the map on the London page */
+.tpanel{border:1px solid #3a3a37;background:rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:44px 20px;justify-self:end;width:100%;max-width:520px}
 .tlabel{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
 .tlabel.low{color:#a3a19a;font-weight:400}
 /* 28 squares, 7 in a row, like the table on the Curriculum page */
-.tgrid{display:grid;grid-template-columns:repeat(7,44px);gap:12px}
-.tgrid i{width:44px;height:44px;border:2px solid #5a5a55;display:block;transition:background .35s,border-color .35s}
+.tgrid{display:grid;grid-template-columns:repeat(7,46px);gap:12px}
+.tgrid i{width:46px;height:46px;border:2px solid #5a5a55;display:block;transition:background .35s,border-color .35s}
 /* The same simple movement for all three groups: the group's squares turn yellow one after the other.
    Schools light the squares marked a, research institutes the ones marked b (the most), companies the ones marked c. */
 .tshow[data-on="0"] .tgrid .a{background:var(--yellow);border-color:var(--yellow);transition-delay:calc(var(--ka)*.12s)}
@@ -75,18 +72,23 @@
 .tgets a{color:inherit;font-weight:600;text-underline-offset:3px;white-space:nowrap}
 
 /* 5. Phones and small screens ------------------------------- */
-@media (max-width:820px){
-  .tailhero .pageheroin{padding-top:26px;padding-bottom:28px}
+@media (max-width:1100px){
+  .tgrid{grid-template-columns:repeat(7,38px);gap:10px}
+  .tgrid i{width:38px;height:38px}
+  .tailhero .pageheroin{gap:40px}
+}
+@media (max-width:860px){
+  /* one column: the title, then the squares, then the three groups */
+  .tailhero .pageheroin{grid-template-columns:1fr;gap:0;padding-top:30px;padding-bottom:40px}
+  .tailtext{display:contents}
   .tailhero h1{font-size:28px;line-height:1.12;margin-top:12px}
   .pagehero .herosub{font-size:16px}
-}
-@media (max-width:980px){
-  /* the black panel goes on top and stays in view while the three groups scroll under it */
-  .tshow{grid-template-columns:1fr;gap:18px}
-  .tpanel{order:-1;position:sticky;top:0;z-index:2;padding:20px 12px;gap:14px}
-  .tgrid{grid-template-columns:repeat(7,30px);gap:8px}
-  .tgrid i{width:30px;height:30px}
-  .tdoor h3{font-size:21px}
+  .tpanel{order:1;max-width:none;margin-top:26px;padding:22px 10px;gap:16px}
+  .tdoors{order:2;margin-top:22px}
+  .tanyone{order:3}
+  .tgrid{grid-template-columns:repeat(7,32px);gap:8px}
+  .tgrid i{width:32px;height:32px}
+  .tdoor h3{font-size:20px}
   .tsteps{grid-template-columns:1fr;gap:32px}
   .tgets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -95,5 +97,5 @@
 }
 /* people who ask their device for less motion: the squares change without gliding */
 @media (prefers-reduced-motion:reduce){
-  .tgrid i,.tdoor{transition:none!important}
+  .tgrid i,.tdoor,.tmore{transition:none!important}
 }
