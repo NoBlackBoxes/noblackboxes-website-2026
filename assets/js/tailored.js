@@ -2,7 +2,7 @@
    No Black Boxes: script used only on the "Tailored courses" page
 
    It shows the three kinds of groups in turn. Every few seconds the next
-   group lights up, and the 28 squares show which boxes that group opens.
+   group lights up, and the squares of the brain show which boxes that group opens.
    Pointing at a group, clicking it or tapping it shows that group straight
    away, and the turns wait while the pointer is on the groups.
    The colours and movements themselves are written in tailored.css, part 2.

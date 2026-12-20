@@ -4,55 +4,66 @@
     buttons, the top bar and the footer from site.css)
 
    Contents
-   1. Page header, with the animation
-   2. The three groups and the 28 squares
+   1. Page header and small shared pieces
+   2. Who it is for: the brain and the three groups
    3. How it works: three steps with big yellow numbers
    4. What you get: five items in one row
    5. Phones and small screens
    ============================================================ */
 
-/* 1. Page header, with the animation ----------------------- */
-/* two columns on the black header: the words on the left, the squares on the right */
-.tailhero .pageheroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:64px;align-items:center;padding-top:44px;padding-bottom:52px}
-/* the title is the same size as on the Live courses and Curriculum pages */
-.tailhero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px}
-/* the yellow line under the title, on two short lines */
-.pagehero .herosub{margin-top:14px;font-family:var(--mono);font-weight:700;font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:#FFD400;max-width:none}
+/* 1. Page header and small shared pieces -------------------- */
+/* the header is the same height as on the Curriculum and Hardware pages, and its title the same size */
+.tailhero .pageheroin{padding-top:84px;padding-bottom:104px}
+.tailhero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px;max-width:none}
+/* the short facts under the title, in one row (the same as on the Curriculum page) */
+.facts{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 12px}
+.facts li{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--chalk);border:1px solid #55544f;padding:7px 12px}
 /* a thin line between sections on paper */
 .sep{border-top:1px solid var(--ink)}
-
-/* 2. The three groups and the 28 squares -------------------- */
-/* the three groups, one under the other */
-.tdoors{margin-top:30px;display:flex;flex-direction:column;gap:8px}
-/* one group: grey while it waits, with a thin grey bar on its left */
-.tdoor{border-left:4px solid #3a3a37;padding:9px 0 9px 20px;cursor:pointer;opacity:.55;transition:opacity .4s,border-color .4s}
-.tdoor h3{font-family:var(--mono);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--chalk);transition:color .4s}
-/* the two small lines of a group stay folded away until that group is lit */
-.tmore{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s ease,opacity .4s}
-.tshow[data-on="0"] .tdoor[data-door="0"] .tmore,.tshow[data-on="1"] .tdoor[data-door="1"] .tmore,.tshow[data-on="2"] .tdoor[data-door="2"] .tmore{max-height:110px;opacity:1}
-.tdoor .tag{display:block;margin-top:5px;color:#a3a19a}
-.pagehero .tdoor p{margin:8px 0 0;max-width:none;font-size:13px;line-height:1.5}
-.pagehero .tdoor .eg{font-family:var(--mono);color:#a3a19a}
-.tdoor:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
-/* the group whose boxes are showing: bright, its name in yellow, a yellow bar on its left */
-.tshow[data-on="0"] .tdoor[data-door="0"],.tshow[data-on="1"] .tdoor[data-door="1"],.tshow[data-on="2"] .tdoor[data-door="2"]{opacity:1;border-left-color:var(--yellow)}
-.tshow[data-on="0"] .tdoor[data-door="0"] h3,.tshow[data-on="1"] .tdoor[data-door="1"] h3,.tshow[data-on="2"] .tdoor[data-door="2"] h3{color:var(--yellow)}
 /* the line "Not one of these?" */
-.pagehero .tanyone{margin-top:22px;font-size:15px;max-width:44ch}
-.tanyone a{color:var(--chalk);font-weight:600;text-underline-offset:4px}
+.hint{margin-top:28px!important;max-width:none!important;font-size:16px!important}
+.hint a{text-underline-offset:4px}
 
-/* the frame with the 28 squares, like the frame of the map on the London page */
-.tpanel{border:1px solid #3a3a37;background:rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:44px 20px;justify-self:end;width:100%;max-width:520px}
-.tlabel{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
-.tlabel.low{color:#a3a19a;font-weight:400}
-/* 28 squares, 7 in a row, like the table on the Curriculum page */
-.tgrid{display:grid;grid-template-columns:repeat(7,46px);gap:12px}
-.tgrid i{width:46px;height:46px;border:2px solid #5a5a55;display:block;transition:background .35s,border-color .35s}
-/* The same simple movement for all three groups: the group's squares turn yellow one after the other.
-   Schools light the squares marked a, research institutes the ones marked b (the most), companies the ones marked c. */
-.tshow[data-on="0"] .tgrid .a{background:var(--yellow);border-color:var(--yellow);transition-delay:calc(var(--ka)*.12s)}
-.tshow[data-on="1"] .tgrid .b{background:var(--yellow);border-color:var(--yellow);transition-delay:calc(var(--kb)*.08s)}
-.tshow[data-on="2"] .tgrid .c{background:var(--yellow);border-color:var(--yellow);transition-delay:calc(var(--kc)*.12s)}
+/* 2. Who it is for: the brain and the three groups ----------- */
+/* on top: the title on the left, the brain on the right */
+.ttop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.ttop .lead{max-width:30ch}
+.tpanel{display:flex;flex-direction:column;align-items:center;gap:20px}
+/* THE BRAIN: 28 squares placed by hand in the shape of the logo. They overlap, as in the logo */
+.tgrid{position:relative;width:min(420px,100%);aspect-ratio:202.8/165.5}
+/* every square: white, with a thin black edge. The squares overlap in the order they are written, as in the logo */
+.tgrid i{position:absolute;display:block;width:18.2%;height:22.3%;background:#fff;border:2px solid var(--ink);box-shadow:inset 0 0 0 0 var(--yellow);transition:box-shadow .35s}
+/* A square the lit group opens gets a thick yellow edge inside it, one square after the other.
+   Schools open the squares marked a, research institutes the ones marked b (the most), companies the ones marked c.
+   6px is how thick the edge is. */
+.tshow[data-on="0"] .tgrid .a,.tshow[data-on="1"] .tgrid .b,.tshow[data-on="2"] .tgrid .c{box-shadow:inset 0 0 0 6px var(--yellow)}
+.tshow[data-on="0"] .tgrid .a{transition-delay:calc(var(--ka)*.12s)}
+.tshow[data-on="1"] .tgrid .b{transition-delay:calc(var(--kb)*.08s)}
+.tshow[data-on="2"] .tgrid .c{transition-delay:calc(var(--kc)*.12s)}
+/* the line under the brain: it names the group that is lit */
+.fsec .tcap{margin:0;max-width:none;font-family:var(--mono);font-weight:700;font-size:16px;text-align:center}
+.tcap span{display:none}
+.tcap b{background:var(--yellow);padding:3px 9px;margin-right:6px}
+.tshow[data-on="0"] .tcap [data-cap="0"],.tshow[data-on="1"] .tcap [data-cap="1"],.tshow[data-on="2"] .tcap [data-cap="2"]{display:inline}
+
+/* underneath: the three groups, side by side */
+.tdoors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:18px;margin-top:48px}
+/* one group: a white box with its name, and its example on a line under the box.
+   "subgrid" keeps the three white boxes the same height even when one name needs more lines */
+.tdoor{display:grid;grid-template-rows:subgrid;grid-row:span 2;min-width:0;cursor:pointer}
+.tdoor:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+/* the white box: a grey bar on top and a grey name while it waits. All three boxes are the same height, so the names sit level */
+/* the name sits in the middle of its box, across and up and down */
+.tbox{background:#fff;border:1px solid #cfcdc6;border-top:8px solid #cfcdc6;padding:22px 24px 24px;min-height:122px;display:flex;align-items:center;justify-content:center;text-align:center;transition:border-color .4s}
+.tbox h3{font-family:var(--mono);font-size:28px;line-height:1.15;color:#77756f;transition:color .4s}
+/* the example, under the box, in the middle, with an arrow in front. 18px is the size of the words, 24px the size of the arrow */
+.fsec .tdoor .links{margin:16px 0 0;max-width:none;text-align:center}
+.tdoor .links,.tdoor .links a{font-family:var(--mono);font-size:18px;line-height:1.45;color:#55534e;transition:color .4s}
+.tdoor .links::before{content:'\21B3\00a0';font-weight:700;font-size:24px;line-height:1}
+/* the group that is lit: a yellow bar on top of its box, a black edge, a black name, and its example in bold */
+.tshow[data-on="0"] .tdoor[data-door="0"] .tbox,.tshow[data-on="1"] .tdoor[data-door="1"] .tbox,.tshow[data-on="2"] .tdoor[data-door="2"] .tbox{border-color:var(--ink);border-top-color:var(--yellow)}
+.tshow[data-on="0"] .tdoor[data-door="0"] :is(h3,.links,.links a),.tshow[data-on="1"] .tdoor[data-door="1"] :is(h3,.links,.links a),.tshow[data-on="2"] .tdoor[data-door="2"] :is(h3,.links,.links a){color:var(--ink)}
+.tshow[data-on="0"] .tdoor[data-door="0"] .links,.tshow[data-on="1"] .tdoor[data-door="1"] .links,.tshow[data-on="2"] .tdoor[data-door="2"] .links{font-weight:700}
 
 /* 3. How it works ------------------------------------------- */
 /* three steps side by side */
@@ -72,23 +83,19 @@
 .tgets a{color:inherit;font-weight:600;text-underline-offset:3px;white-space:nowrap}
 
 /* 5. Phones and small screens ------------------------------- */
-@media (max-width:1100px){
-  .tgrid{grid-template-columns:repeat(7,38px);gap:10px}
-  .tgrid i{width:38px;height:38px}
-  .tailhero .pageheroin{gap:40px}
-}
-@media (max-width:860px){
-  /* one column: the title, then the squares, then the three groups */
-  .tailhero .pageheroin{grid-template-columns:1fr;gap:0;padding-top:30px;padding-bottom:40px}
-  .tailtext{display:contents}
+@media (max-width:820px){
+  .tailhero .pageheroin{padding-top:48px;padding-bottom:64px}
   .tailhero h1{font-size:28px;line-height:1.12;margin-top:12px}
-  .pagehero .herosub{font-size:16px}
-  .tpanel{order:1;max-width:none;margin-top:26px;padding:22px 10px;gap:16px}
-  .tdoors{order:2;margin-top:22px}
-  .tanyone{order:3}
-  .tgrid{grid-template-columns:repeat(7,32px);gap:8px}
-  .tgrid i{width:32px;height:32px}
-  .tdoor h3{font-size:20px}
+  .tailhero h1 br{display:none}   /* on a phone the title wraps by itself */
+}
+@media (max-width:980px){
+  /* one column: the title, the brain, then the three groups one under the other */
+  .ttop{grid-template-columns:1fr;gap:30px}
+  .tdoors{display:flex;flex-direction:column;gap:22px;margin-top:34px}
+  .tdoor{display:block}
+  .tbox{min-height:0}
+  .tbox h3{font-size:24px}
+  .tdoor .links,.tdoor .links a{font-size:16px}
   .tsteps{grid-template-columns:1fr;gap:32px}
   .tgets{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -97,5 +104,5 @@
 }
 /* people who ask their device for less motion: the squares change without gliding */
 @media (prefers-reduced-motion:reduce){
-  .tgrid i,.tdoor,.tmore{transition:none!important}
+  .tgrid i,.tbox,.tdoor *{transition:none!important}
 }

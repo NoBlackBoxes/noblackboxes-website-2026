@@ -26,73 +26,83 @@
 <!-- Styles: this page shares its sections and titles with the Foundation page (foundation.css),
      and adds its own rules for the animation of the 28 boxes, the three steps and the list of what you get (tailored.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
-<link rel="stylesheet" href="/assets/css/tailored.css?v=5">
+<link rel="stylesheet" href="/assets/css/tailored.css?v=10">
 </head>
 <body>
 
-<!-- ============ 1. PAGE HEADER, WITH THE ANIMATION ============ -->
-<!-- On the left: the title, then the three kinds of groups, one under the other.
-     On the right: the curriculum as 28 small squares.
-     Every few seconds the next group lights up, and the squares show which boxes that group opens (tailored.js).
-     Pointing at a group, or tapping it, shows its boxes straight away.
-     Only the group that is lit shows its two small lines (who it is for, and its example); they are inside <div class="tmore">.
-     data-on="0" below says which group shows when the page opens: 0 = schools, 1 = institutes, 2 = companies. -->
+<!-- ============ 1. PAGE HEADER ============ -->
+<!-- the same header as the Curriculum and Hardware pages: small line, a title on two lines (the second in yellow), then a row of short facts -->
 <section class="pagehero tailhero wall">
   {% include nav-new.html %}
-  <div class="pageheroin tshow" id="tshow" data-on="0">
+  <div class="pageheroin">
+    <span class="kicker">For your group</span>
+    <h1>We tailor the course for you. <br><mark>The same robot, your own boxes.</mark></h1>
+    <!-- four short facts, in one row -->
+    <ul class="facts">
+      <li>Schools</li>
+      <li>Research institutes</li>
+      <li>Companies</li>
+      <li>In person or online</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="tailtext">
-      <span class="kicker">For your group</span>
-      <h1>We tailor the course for&nbsp;you.</h1>
-      <!-- the yellow line under the title -->
-      <p class="herosub">The robot is always the same.<br>The boxes you open are yours.</p>
+<!-- ============ 2. WHO IT IS FOR: THE BRAIN AND THE THREE GROUPS ============ -->
+<!-- On top: the title on the left, and on the right the curriculum as 28 squares in the shape of the logo (the brain).
+     Underneath: the three kinds of groups, side by side.
+     Every few seconds the next group lights up, and the squares that group opens get a thick yellow edge (tailored.js).
+     Pointing at a group, or tapping it, shows its boxes straight away.
+     data-on="0" below says which group shows when the page opens: 0 = schools, 1 = institutes, 2 = companies. -->
+<section class="fsec dots" id="groups">
+  <div class="fin">
+    <div class="tshow" id="tshow" data-on="0">
+
+      <div class="ttop">
+        <div>
+          <span class="kicker">Who it is for</span>
+          <h2>One robot.<br><mark>Three ways to open the boxes.</mark></h2>
+          <p class="lead">Every group builds the same robot. What changes is which of the 28 boxes you open.</p>
+        </div>
+        <!-- THE BRAIN: 28 squares. left and top say where each square sits in the brain: do not change them.
+             A square with the letter a is opened by schools, b by institutes, c by companies (a square can have more than one letter).
+             The numbers after --k are the order in which they light up. -->
+        <div class="tpanel" aria-hidden="true">
+          <div class="tgrid"><i style="left:24.26%;top:46.71%"></i><i class="b" style="left:42.36%;top:51.42%;--kb:0"></i><i style="left:44.77%;top:35.95%"></i><i style="left:61.05%;top:45.08%"></i><i class="a b" style="left:54.34%;top:31.54%;--ka:0;--kb:1"></i><i class="a b" style="left:67.06%;top:37.1%;--ka:1;--kb:2"></i><i class="a b" style="left:77.42%;top:50.82%;--ka:2;--kb:3"></i><i class="b" style="left:81.8%;top:32.27%;--kb:4"></i><i class="b" style="left:76.78%;top:19.21%;--kb:5"></i><i style="left:69.48%;top:11.6%"></i><i class="b" style="left:62.62%;top:4.83%;--kb:6"></i><i class="b" style="left:50.59%;top:1.63%;--kb:7"></i><i style="left:58.58%;top:22.9%"></i><i style="left:44.08%;top:16.74%"></i><i class="a b c" style="left:37.33%;top:0.0%;--ka:3;--kb:8;--kc:0"></i><i class="b" style="left:23.32%;top:3.44%;--kb:9"></i><i class="a b" style="left:30.18%;top:19.52%;--ka:4;--kb:10"></i><i class="a b" style="left:22.09%;top:26.77%;--ka:5;--kb:11"></i><i class="c" style="left:12.28%;top:8.04%;--kc:1"></i><i class="c" style="left:4.29%;top:16.5%;--kc:2"></i><i class="a c" style="left:0.0%;top:25.86%;--ka:6;--kc:3"></i><i style="left:4.29%;top:37.1%"></i><i style="left:50.05%;top:63.44%"></i><i class="c" style="left:72.73%;top:59.27%;--kc:4"></i><i style="left:59.57%;top:67.73%"></i><i class="b" style="left:66.17%;top:77.7%;--kb:12"></i><i class="b" style="left:13.02%;top:41.93%;--kb:13"></i><i class="a b c" style="left:26.63%;top:35.95%;--ka:7;--kb:14;--kc:5"></i></div>
+          <!-- the line under the brain: only the line of the group that is lit shows -->
+          <p class="tcap"><span data-cap="0"><b>Schools</b> for example, these 8 of the 28 boxes</span><span data-cap="1"><b>Research institutes</b> for example, these 15 of the 28 boxes</span><span data-cap="2"><b>Companies</b> for example, these 6 of the 28 boxes</span></p>
+        </div>
+      </div>
 
       <div class="tdoors">
+        <!-- each group is a white box with its name, and its example on a line under the box -->
         <!-- SCHOOLS: the link goes to the London page -->
         <div class="tdoor" data-door="0" tabindex="0">
-          <h3>Schools</h3>
-          <div class="tmore">
-            <span class="tag">Students aged 16 to 18</span>
-            <p class="links"><a class="quiet" href="/build-a-brain-london/">Example: teenagers in London build robot brains</a></p>
-            </div>
+          <div class="tbox"><h3>Schools</h3></div>
+          <p class="links"><a class="quiet" href="/build-a-brain-london/">Example: teenagers in London build robot brains</a></p>
         </div>
         <!-- RESEARCH INSTITUTES: the example is plain words until its own page exists.
              When the page for the Sainsbury Wellcome Centre and the Crick exists, replace the whole <p class="links eg">...</p> line with:
              <p class="links"><a class="quiet" href="/THE-NEW-PAGE/">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</a></p> -->
         <div class="tdoor" data-door="1" tabindex="0">
-          <h3>Universities and research institutes</h3>
-          <div class="tmore">
-            <span class="tag">Master's students, PhD students and researchers</span>
-            <p class="links eg">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</p>
-            </div>
+          <div class="tbox"><h3>Universities and research institutes</h3></div>
+          <p class="links eg">Example: the Sainsbury Wellcome Centre and the Francis Crick Institute</p>
         </div>
         <!-- COMPANIES: the link opens an email -->
         <div class="tdoor" data-door="2" tabindex="0">
-          <h3>Companies</h3>
-          <div class="tmore">
-            <span class="tag">Teams who work with technology</span>
-            <p class="links"><a class="quiet" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20company">Write to us</a></p>
-            </div>
+          <div class="tbox"><h3>Companies</h3></div>
+          <p class="links"><a class="quiet" href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20company">Write to us</a></p>
         </div>
       </div>
-      <!-- one line for everybody else -->
-      <p class="tanyone">Not one of these? Anyone can ask for a tailored course, in person or online. <a href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group">Write to us</a>.</p>
-    </div>
 
-    <!-- THE 28 SQUARES. A square with the letter a lights up for schools, b for institutes, c for companies
-         (a square can have more than one letter). The numbers after --k are the order in which they light up. -->
-    <div class="tpanel" aria-hidden="true">
-      <span class="tlabel">The curriculum</span>
-      <div class="tgrid"><i></i><i class="b" style="--kb:0"></i><i></i><i></i><i class="a b" style="--ka:0;--kb:1"></i><i class="a b" style="--ka:1;--kb:2"></i><i class="a b" style="--ka:2;--kb:3"></i><i class="b" style="--kb:4"></i><i class="b" style="--kb:5"></i><i></i><i class="b" style="--kb:6"></i><i class="b" style="--kb:7"></i><i></i><i></i><i class="a b c" style="--ka:3;--kb:8;--kc:0"></i><i class="b" style="--kb:9"></i><i class="a b" style="--ka:4;--kb:10"></i><i class="a b" style="--ka:5;--kb:11"></i><i class="c" style="--kc:1"></i><i class="c" style="--kc:2"></i><i class="a c" style="--ka:6;--kc:3"></i><i></i><i></i><i class="c" style="--kc:4"></i><i></i><i class="b" style="--kb:12"></i><i class="b" style="--kb:13"></i><i class="a b c" style="--ka:7;--kb:14;--kc:5"></i></div>
-      <span class="tlabel low">28 boxes &middot; one robot</span>
     </div>
-
+    <!-- one line for everybody else -->
+    <p class="hint">Not one of these? Anyone can ask for a tailored course. <a href="mailto:info@noblackboxes.org?subject=A%20tailored%20course%20for%20our%20group">Write to us</a>.</p>
   </div>
 </section>
 
-<!-- ============ 2. HOW IT WORKS ============ -->
+<!-- ============ 3. HOW IT WORKS ============ -->
 <!-- three steps, each with a big yellow number -->
-<section class="fsec dots" id="how">
+<section class="fsec sep" id="how">
   <div class="fin">
     <span class="kicker">How it works</span>
     <h2>One course, <mark>shaped to your group.</mark></h2>
@@ -118,9 +128,9 @@
   </div>
 </section>
 
-<!-- ============ 3. WHAT YOU GET ============ -->
+<!-- ============ 4. WHAT YOU GET ============ -->
 <!-- five short items in one row -->
-<section class="fsec sep" id="get">
+<section class="fsec sep dots" id="get">
   <div class="fin">
     <span class="kicker">What you get</span>
     <h2>Everything <mark>to run the course.</mark></h2>
@@ -134,7 +144,7 @@
   </div>
 </section>
 
-<!-- ============ 4. TALK TO US ============ -->
+<!-- ============ 5. TALK TO US ============ -->
 <section class="fsec partner wall" id="talk">
   <div class="fin">
     <span class="kicker">Start here</span>
