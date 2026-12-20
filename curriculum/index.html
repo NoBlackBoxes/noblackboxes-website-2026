@@ -26,7 +26,8 @@
 <!-- Styles: this page shares its sections, titles and text sizes with the Foundation page (foundation.css)
      and adds its own rules for the list of 28 topics and the two topics shown in depth (curriculum.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
-<link rel="stylesheet" href="/assets/css/curriculum.css">
+<!-- the "?v=2" makes browsers fetch the newest file instead of a saved copy: raise the number each time the file changes -->
+<link rel="stylesheet" href="/assets/css/curriculum.css?v=2">
 </head>
 <body>
 
@@ -46,42 +47,13 @@
   </div>
 </section>
 
-<!-- ============ 2. HOW WE TEACH ============ -->
-<!-- four rows. On the left, in grey: "Instead of" what courses usually do. On the right, with the yellow bar: what we do.
-     To change a row, change the words after "Instead of", its <h3> and its <p>. -->
-<section class="fsec teach" id="teach">
-  <div class="fin">
-    <span class="kicker">How we teach</span>
-    <h2>Very few formulas. <mark>A lot of &ldquo;Why?&rdquo;</mark></h2>
-
-    <div class="versus">
-      <div class="vrow">
-        <p class="old"><span class="inst">Instead of</span> formulas to memorise</p>
-        <div class="new"><h3>We ask why.</h3><p>Why is a technology made the way it is, and how could it have been made completely differently? Once you understand that, there is nothing left to memorise.</p></div>
-      </div>
-      <div class="vrow">
-        <p class="old"><span class="inst">Instead of</span> facts with no context</p>
-        <div class="new"><h3>Every topic has a story.</h3><p>The transistor was invented to solve a problem. Electromagnetism was found by accident. The story is what you remember. We all love a good story.</p></div>
-      </div>
-      <div class="vrow">
-        <p class="old"><span class="inst">Instead of</span> reading and watching</p>
-        <div class="new"><h3>Great teachers, and lots of hands-on tasks.</h3><p>Filmed lectures, on the theory and on how to put things together, by <a href="/our-team/">neuroscientists and engineers</a> who love their subject. Stop whenever you like, watch again as often as you want, and ask our tutors when you are stuck.</p></div>
-      </div>
-      <div class="vrow">
-        <p class="old"><span class="inst">Instead of</span> a test at the end</p>
-        <div class="new"><h3>A project of your own.</h3><p>Finishing the course is not about ticking all 28 boxes. It is about building something that is yours, on the topic that interests you most, learned in depth. <a href="/projects/">See what others built.</a></p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 3. ALL 28 TOPICS: THE BRAIN THAT BECOMES A TABLE ============ -->
+<!-- ============ 2. ALL 28 TOPICS: THE BRAIN THAT BECOMES A TABLE ============ -->
 <!-- Each <button class="cbox"> is one box: its number and its name.
      Each <article class="topicinfo"> further down is the text that opens when that box is clicked
      (its number and name, what it is, and one sentence);
      the two are linked by the number (the box with aria-controls="t07" opens the article with id="t07").
-     /assets/js/curriculum.js first gathers the boxes into the shape of the logo, then lets them fly
-     into this table. Without the script the page shows the table and all 28 texts as a plain list. -->
+     /assets/js/curriculum.js first gathers the boxes into the shape of the logo. As the visitor scrolls down,
+     the boxes fly into this table, a little with each bit of scrolling; scrolling back up gathers them again. Without the script the page shows the table and all 28 texts as a plain list. -->
 <section class="fsec dots" id="all">
   <div class="fin">
     <span class="kicker">What you learn</span>
@@ -241,6 +213,35 @@
   </div>
 </section>
 
+<!-- ============ 3. HOW WE TEACH ============ -->
+<!-- four rows. On the left, in grey: "Instead of" what courses usually do. On the right, with the yellow bar: what we do.
+     To change a row, change the words after "Instead of", its <h3> and its <p>. -->
+<section class="fsec teach" id="teach">
+  <div class="fin">
+    <span class="kicker">How we teach</span>
+    <h2>Very few formulas. <mark>A lot of &ldquo;Why?&rdquo;</mark></h2>
+
+    <div class="versus">
+      <div class="vrow">
+        <p class="old"><span class="inst">Instead of</span> formulas to memorise</p>
+        <div class="new"><h3>We ask why.</h3><p>Why is a technology made the way it is, and how could it have been made completely differently? Once you understand that, there is nothing left to memorise.</p></div>
+      </div>
+      <div class="vrow">
+        <p class="old"><span class="inst">Instead of</span> facts with no context</p>
+        <div class="new"><h3>Every topic has a story.</h3><p>The transistor was invented to solve a problem. Electromagnetism was found by accident. The story is what you remember. We all love a good story.</p></div>
+      </div>
+      <div class="vrow">
+        <p class="old"><span class="inst">Instead of</span> reading and watching</p>
+        <div class="new"><h3>Great teachers, and lots of hands-on tasks.</h3><p>Filmed lectures, on the theory and on how to put things together, by <a href="/our-team/">neuroscientists and engineers</a> who love their subject. Stop whenever you like, watch again as often as you want, and ask our tutors when you are stuck.</p></div>
+      </div>
+      <div class="vrow">
+        <p class="old"><span class="inst">Instead of</span> a test at the end</p>
+        <div class="new"><h3>A project of your own.</h3><p>Finishing the course is not about ticking all 28 boxes. It is about building something that is yours, on the topic that interests you most, learned in depth. <a href="/projects/">See what others built.</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 3b. THE ROBOT IS A BRAIN ============ -->
 <!-- what makes this course different: the robot is built like a brain, and grows smarter box by box -->
 <section class="fsec wall brainsec" id="brain">
@@ -337,6 +338,6 @@
 {% include footer-new.html %}
 
 <!-- the flight of the boxes and the opening of a topic (this page only) -->
-<script src="/assets/js/curriculum.js"></script>
+<script src="/assets/js/curriculum.js?v=2"></script>
 </body>
 </html>

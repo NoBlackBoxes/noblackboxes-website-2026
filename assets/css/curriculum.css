@@ -159,3 +159,10 @@
 .brainsplit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px;align-items:center}
 .brainboard{width:100%;height:auto;max-width:460px;justify-self:end}
 @media (max-width:820px){.brainsplit{grid-template-columns:1fr;gap:32px}.brainboard{justify-self:center;max-width:320px}}
+
+/* THE FLIGHT THAT FOLLOWS THE SCROLLING (curriculum.js writes "scrolled" on the table when it moves the boxes itself):
+   the boxes no longer glide by themselves, and a box that is still flying hides its number and name */
+.boxgrid.scrolled .cbox{transition:background .2s,color .2s}
+.boxgrid.scrolled .cbox b,.boxgrid.scrolled .cbox span{transition:opacity .25s}
+.boxgrid.scrolled .cbox.flying b,.boxgrid.scrolled .cbox.flying span{opacity:0}
+.boxgrid.scrolled .cbox.flying{pointer-events:none}
