@@ -27,7 +27,7 @@
      and adds its own few rules for the course cards, the questions and the newsletter form (courses.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=2" makes browsers fetch the newest file instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/courses.css?v=2">
+<link rel="stylesheet" href="/assets/css/courses.css?v=3">
 </head>
 <body>
 
@@ -36,9 +36,13 @@
   {% include nav-new.html %}
   <div class="pageheroin">
     <span class="kicker">Live courses</span>
-    <h1>Build the robot with the team.</h1>
-    <!-- the yellow line under the title -->
-    <p class="herosub">Online for everyone. In person in London.</p>
+    <!-- the title on two lines, the second in yellow, as on the Tailored courses and Curriculum pages -->
+    <h1>Build the robot with the team. <br><mark>Online for everyone. In person in London.</mark></h1>
+    <!-- two buttons: each jumps down to its part of this page -->
+    <div class="cta">
+      <a class="buy" href="#online">Online courses</a>
+      <a class="ghost" href="#in-person">In person, in London</a>
+    </div>
   </div>
 </section>
 
@@ -51,7 +55,7 @@
 <section class="fsec dots" id="courses">
   <div class="fin">
     <!-- the heading of the first part -->
-    <div class="sechead"><h2>Online</h2><span>Three courses, taught live by our team, wherever you are. 2027 dates announced soon.</span></div>
+    <div class="sechead" id="online"><h2>Online</h2><span>Three courses, taught live by our team, wherever you are. 2027 dates announced soon.</span></div>
     <div class="courses">
 
       <article class="course">
@@ -93,7 +97,7 @@
     <p class="hint">A course with the kit is £950, or £350 with a borrowed kit. <a href="#prices">See the prices</a>. To hear the dates first, <a href="#newsletter">join the newsletter</a>.</p>
 
     <!-- the second part: the course that runs in a room, in London -->
-    <div class="sechead second"><h2>In person, in London</h2><span>One course, for London school students.</span></div>
+    <div class="sechead second" id="in-person"><h2>In person, in London</h2><span>One course, for London school students.</span></div>
     <!-- one wide box: the photograph on the left, the words on the right.
          The two labels say where it stands today: change them when the course opens for the rest of London.
          The button goes to the Build a Brain in London page. -->

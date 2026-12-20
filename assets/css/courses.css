@@ -12,7 +12,12 @@
    ============================================================ */
 
 /* 1. Page header ------------------------------------------- */
-.courseshero .pageheroin{padding-top:44px;padding-bottom:44px}
+/* the header is as tall as on the Tailored courses and Curriculum pages */
+.courseshero .pageheroin{padding-top:84px;padding-bottom:89px}
+.courseshero h1{max-width:none}
+.courseshero .cta{margin-top:30px}
+/* when a button jumps to a part of the page, the part stops a little below the top of the screen */
+.sechead{scroll-margin-top:28px}
 .courseshero h1{font-size:clamp(30px,3.2vw,46px);margin-top:16px}
 /* the yellow line under the title */
 .pagehero .herosub{margin-top:12px;font-family:var(--mono);font-weight:700;font-size:clamp(19px,1.9vw,26px);line-height:1.35;color:#FFD400;max-width:none}
@@ -85,7 +90,8 @@
   .newsform{grid-template-columns:1fr}
 }
 @media (max-width:820px){
-  .courseshero .pageheroin{padding-top:26px;padding-bottom:28px}
+  .courseshero .pageheroin{padding-top:48px;padding-bottom:56px}
+  .courseshero h1 br{display:none}   /* on a phone the title wraps by itself */
   .courseshero h1{font-size:28px;line-height:1.12;margin-top:12px}
   .pagehero .herosub{font-size:16px}
   #courses{padding-top:28px}
