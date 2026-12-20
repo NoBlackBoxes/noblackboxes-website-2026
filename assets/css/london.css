@@ -71,6 +71,8 @@
 .filmrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .filmrow .intro{display:block}
 .filmrow .intro .story{margin-top:22px}
+/* the second paragraph ("Today any secondary school student...") sits a little under the first */
+.filmrow .intro .story .lead+.lead{margin-top:14px;font-weight:500}
 .filmrow .shots{margin-top:0;min-width:0}
 .reeltrack{position:relative;display:flex;gap:10px;width:max-content;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 /* one film. A film that waits is smaller, pale and grey */
