@@ -79,7 +79,8 @@
   var now = 0, goal = 0, running = false, replay = 0;
   // how far the flight should be, from where the table is on the screen:
   // 0 while the top of the table is lower than START of the screen height, 1 once it is higher than END
-  var START = 0.62, END = 0.24;     // 0.62 = it begins when the table's top is a little below the middle; 0.24 = it is finished near the top
+  var START = 0.70, END = 0.16;     // 0.70 = it begins when the table's top is about two thirds of the way down the screen; 0.16 = it is finished when the table's top is near the top.
+                                    // The further apart these two numbers are, the more scrolling the flight takes, so the slower it looks.
   function wanted() {
     var top = grid.getBoundingClientRect().top / window.innerHeight;
     var p = (START - top) / (START - END);
@@ -89,7 +90,7 @@
   function step() {
     if (replay) { replay -= 1; goal = 1 - replay / 110; if (!replay) goal = wanted(); }   // "Play it again": about two seconds
     else goal = wanted();
-    now += (goal - now) * 0.14;
+    now += (goal - now) * 0.06;     // 0.06 = how quickly the boxes catch up with the scrolling: a smaller number makes them glide more slowly
     if (Math.abs(goal - now) < 0.001) now = goal;
     draw(now);
     if (now !== goal || replay) requestAnimationFrame(step); else running = false;
