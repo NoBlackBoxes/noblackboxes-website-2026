@@ -27,7 +27,7 @@
      and adds its own few rules for the logo strip, the three numbers, the film and photographs, the chart, the eight boxes, the quotes and the thank-you list (london.css) -->
 <link rel="stylesheet" href="/assets/css/foundation.css">
 <!-- the "?v=4" at the end makes browsers fetch the newest london.css instead of a saved copy: raise the number each time the file changes -->
-<link rel="stylesheet" href="/assets/css/london.css?v=18">
+<link rel="stylesheet" href="/assets/css/london.css?v=19">
 </head>
 <body>
 
@@ -88,35 +88,39 @@
      All the files are in image/london/. -->
 <section class="fsec sep dots" id="campus">
   <div class="fin">
-    <div class="intro">
-      <div>
-        <span class="kicker">What they did</span>
-        <h2>Hands on,<br><mark>from the first circuit.</mark></h2>
-      </div>
-      <div class="story">
-        <p class="lead">This is where it started. In 2025 we ran the course for secondary school students for the first time, with the London AI Campus, Google and Camden Learning. Now in its third year, it takes 30 students from Camden state schools each year. Each one builds a robot from loose parts, starting with electrons and finishing with AI.</p>
-        <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
-      </div>
-    </div>
-    <!-- THE FILMS. One film at a time sits in the middle, in colour, with a yellow frame, and plays. Its neighbours wait in grey.
-         Every few seconds the next film slides to the middle (london.js, part 3). The arrows, a click on a grey film, and the left / right keys also move it.
-         data-say="..." is the line of words shown under the film while it is in the middle: change the words there. -->
-    <div class="shots onseen rise">
-      <div class="reel" id="reel" tabindex="0" aria-label="Short films of students building their robots">
-        <div class="reeltrack" id="reeltrack">
-          <video src="/image/london/clip-light-sensor.mp4" poster="/image/london/clip-light-sensor.webp" aria-label="A torch on a light sensor makes the motor turn" data-say="A torch on the light sensor makes the motor turn" width="480" height="720" muted loop playsinline preload="auto"></video>
-          <video src="/image/london/clip-paper-cup.mp4" poster="/image/london/clip-paper-cup.webp" aria-label="A student holds a paper cup to his ear to hear the sound it makes" data-say="A paper cup becomes a loudspeaker" width="480" height="720" muted loop playsinline preload="auto"></video>
-          <video src="/image/london/clip-robot-moves.mp4" poster="/image/london/clip-robot-moves.webp" aria-label="A student watches the robot she built light up and move" data-say="The robot lights up and moves" width="480" height="720" muted loop playsinline preload="auto"></video>
-          <video src="/image/london/clip-face-follow.mp4" poster="/image/london/clip-face-follow.webp" aria-label="A student leads a robot that follows a face across the room" data-say="The robot follows a face across the room" width="480" height="720" muted loop playsinline preload="metadata"></video>
-          <video src="/image/london/clip-floor-drive.mp4" poster="/image/london/clip-floor-drive.webp" aria-label="A student drives her robot across the classroom floor" data-say="First drive across the floor" width="480" height="720" muted loop playsinline preload="metadata"></video>
-          <video src="/image/london/clip-cup-speakers.mp4" poster="/image/london/clip-cup-speakers.webp" aria-label="Students build loudspeakers from paper cups" data-say="Testing the speakers" width="480" height="720" muted loop playsinline preload="metadata"></video>
-          <video src="/image/london/clip-wheels-test.mp4" poster="/image/london/clip-wheels-test.webp" aria-label="A robot is raised on a cup so its wheels can be tested" data-say="Programming how the wheels move" width="480" height="720" muted loop playsinline preload="metadata"></video>
-          <video src="/image/london/clip-pair-coding.mp4" poster="/image/london/clip-pair-coding.webp" aria-label="Two students program their robots side by side" data-say="Coding side by side" width="480" height="720" muted loop playsinline preload="metadata"></video>
+    <!-- two columns side by side, so the words and the film fit on one screen: the words on the left, the films on the right.
+         On a phone the films go under the words. -->
+    <div class="filmrow">
+      <div class="intro">
+        <div>
+          <span class="kicker">What they did</span>
+          <h2>Hands on,<br><mark>from the first circuit.</mark></h2>
+        </div>
+        <div class="story">
+          <p class="lead">This is where it started. In 2025 we ran the course for secondary school students for the first time, with the London AI Campus, Google and Camden Learning. Now in its third year, it takes 30 students from Camden state schools each year. Each one builds a robot from loose parts, starting with electrons and finishing with AI.</p>
+          <p class="links"><a class="quiet" href="/hardware/">See the robot they build</a></p>
         </div>
       </div>
-      <!-- the words under the film in the middle: london.js writes them here -->
-      <p class="reelsay"><span id="reelsay"></span></p>
-      <div class="reelnav"><button type="button" id="reelprev" aria-label="Previous film">&larr;</button><span id="reelcount">1 / 8</span><button type="button" id="reelnext" aria-label="Next film">&rarr;</button></div>
+      <!-- THE FILMS. One film at a time sits in the middle, in colour, with a yellow frame, and plays. Its neighbours wait in grey.
+           Every few seconds the next film slides to the middle (london.js, part 3). The arrows, a click on a grey film, and the left / right keys also move it.
+           data-say="..." is the line of words shown under the film while it is in the middle: change the words there. -->
+      <div class="shots onseen rise">
+        <div class="reel" id="reel" tabindex="0" aria-label="Short films of students building their robots">
+          <div class="reeltrack" id="reeltrack">
+            <video src="/image/london/clip-light-sensor.mp4" poster="/image/london/clip-light-sensor.webp" aria-label="A torch on a light sensor makes the motor turn" data-say="A torch on the light sensor makes the motor turn" width="480" height="720" muted loop playsinline preload="auto"></video>
+            <video src="/image/london/clip-paper-cup.mp4" poster="/image/london/clip-paper-cup.webp" aria-label="A student holds a paper cup to his ear to hear the sound it makes" data-say="A paper cup becomes a loudspeaker" width="480" height="720" muted loop playsinline preload="auto"></video>
+            <video src="/image/london/clip-robot-moves.mp4" poster="/image/london/clip-robot-moves.webp" aria-label="A student watches the robot she built light up and move" data-say="The robot lights up and moves" width="480" height="720" muted loop playsinline preload="auto"></video>
+            <video src="/image/london/clip-face-follow.mp4" poster="/image/london/clip-face-follow.webp" aria-label="A student leads a robot that follows a face across the room" data-say="The robot follows a face across the room" width="480" height="720" muted loop playsinline preload="metadata"></video>
+            <video src="/image/london/clip-floor-drive.mp4" poster="/image/london/clip-floor-drive.webp" aria-label="A student drives her robot across the classroom floor" data-say="First drive across the floor" width="480" height="720" muted loop playsinline preload="metadata"></video>
+            <video src="/image/london/clip-cup-speakers.mp4" poster="/image/london/clip-cup-speakers.webp" aria-label="Students build loudspeakers from paper cups" data-say="Testing the speakers" width="480" height="720" muted loop playsinline preload="metadata"></video>
+            <video src="/image/london/clip-wheels-test.mp4" poster="/image/london/clip-wheels-test.webp" aria-label="A robot is raised on a cup so its wheels can be tested" data-say="Programming how the wheels move" width="480" height="720" muted loop playsinline preload="metadata"></video>
+            <video src="/image/london/clip-pair-coding.mp4" poster="/image/london/clip-pair-coding.webp" aria-label="Two students program their robots side by side" data-say="Coding side by side" width="480" height="720" muted loop playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <!-- the words under the film in the middle: london.js writes them here -->
+        <p class="reelsay"><span id="reelsay"></span></p>
+        <div class="reelnav"><button type="button" id="reelprev" aria-label="Previous film">&larr;</button><span id="reelcount">1 / 8</span><button type="button" id="reelnext" aria-label="Next film">&rarr;</button></div>
+      </div>
     </div>
   </div>
 </section>

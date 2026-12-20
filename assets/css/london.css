@@ -66,12 +66,17 @@
 /* then the films: one in the middle in colour, its neighbours in grey, in a track that slides sideways */
 .shots{margin-top:40px}
 /* the window the track slides behind: what is outside it is hidden */
-/* it runs the full width of the screen, so the grey films on both sides show */
-.reel{overflow:hidden;padding:8px 0;width:100vw;margin-left:calc(50% - 50vw)}
-#campus{overflow-x:clip}
+.reel{overflow:hidden;padding:8px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent)}
+/* the words on the left and the films on the right, side by side */
+.filmrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.filmrow .intro{display:block}
+.filmrow .intro .story{margin-top:22px}
+.filmrow .shots{margin-top:0;min-width:0}
 .reeltrack{position:relative;display:flex;gap:10px;width:max-content;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-/* one film: 400 wide on a laptop, about two thirds of the screen on a phone. A film that waits is smaller, pale and grey */
-.reeltrack video{flex:0 0 min(400px,68vw);width:min(400px,68vw);height:auto;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--ink);background:var(--night);cursor:pointer;transform:scale(.82);opacity:.4;filter:grayscale(1);transition:transform .9s,opacity .9s,filter .9s}
+/* one film. A film that waits is smaller, pale and grey */
+/* --filmh is the height of one film: never taller than 480, and never more than 58% of the screen height, so it always fits */
+.reeltrack{--filmh:min(480px,58vh)}
+.reeltrack video{flex:0 0 calc(var(--filmh)*.8);width:calc(var(--filmh)*.8);height:var(--filmh);object-fit:cover;display:block;border:1px solid var(--ink);background:var(--night);cursor:pointer;transform:scale(.82);opacity:.4;filter:grayscale(1);transition:transform .9s,opacity .9s,filter .9s}
 /* the film in the middle: full size, in colour, with the yellow frame */
 .reeltrack video.on{transform:scale(1);opacity:1;filter:none;outline:4px solid var(--yellow);outline-offset:-1px;cursor:default}
 /* the line of words under the film in the middle */
@@ -276,7 +281,10 @@
 @media (max-width:980px){
   .thanks,.voices,.results,.press{grid-template-columns:1fr}
   /* the map goes under the title, and the three boxes stack; on a small screen the boxes do not wait for the map */
-  .howtop,.wayins{grid-template-columns:1fr}
+  .howtop,.wayins,.filmrow{grid-template-columns:1fr}
+  .filmrow{gap:28px}
+  /* on small screens a film is about two thirds of the screen wide */
+  .reeltrack{--filmh:min(480px,85vw)}
   .howtop{gap:24px}
   .ukmap{padding:10px 10px 4px}
   .anim .seen .wayin:nth-child(n){animation:none;opacity:1}
